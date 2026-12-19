@@ -137,7 +137,6 @@ public class Settings
 		new Setting("AprilYear", 0, Sources.Registry, Encrypted: true),
 		new Setting("Potatoes", "", Sources.Registry, Encrypted: true),
 		new Setting("HintDownloadThread", false, Sources.Registry),
-		new Setting("HintNotice", 0, Sources.Registry),
 		new Setting("HintDownload", 0, Sources.Registry),
 		new Setting("HintHide", false, Sources.Registry),
 		new Setting("HintHandInstall", false, Sources.Registry),
@@ -154,7 +153,6 @@ public class Settings
 		new Setting("SystemCount", 0, Sources.Registry, Encrypted: true),
 		new Setting("SystemLaunchCount", 0, Sources.Registry, Encrypted: true),
 		new Setting("SystemLastVersionReg", 0, Sources.Registry, Encrypted: true),
-		new Setting("SystemHighestSavedBetaVersionReg", 0, Sources.Registry, Encrypted: true),
 		new Setting("SystemHighestBetaVersionReg", 0, Sources.Registry, Encrypted: true),
 		new Setting("SystemHighestAlphaVersionReg", 0, Sources.Registry, Encrypted: true),
 		new Setting("SystemHelpVersion", 0, Sources.Registry),
@@ -166,8 +164,6 @@ public class Settings
 		new Setting("SystemDebugDelay", false, Sources.Registry),
 		new Setting("SystemDebugSkipCopy", false, Sources.Registry),
 		new Setting("SystemSystemCache", "", Sources.Registry),
-		new Setting("SystemSystemUpdate", 0),
-		new Setting("SystemSystemActivity", 0),
 		new Setting("SystemSystemTelemetry", true, Sources.Registry),
 		new Setting("CacheDrops", "", Sources.Registry),
 		new Setting("CacheConfig", 0, Sources.Registry),
@@ -365,14 +361,6 @@ public class Settings
 			PageSetupUI.HiddenRefresh();
 		}),
 		new Setting("UiHiddenOtherHelp", false, Sources.Normal, Encrypted: false, [SpecialName] (object a0) =>
-		{
-			PageSetupUI.HiddenRefresh();
-		}),
-		new Setting("UiHiddenOtherFeedback", false, Sources.Normal, Encrypted: false, [SpecialName] (object a0) =>
-		{
-			PageSetupUI.HiddenRefresh();
-		}),
-		new Setting("UiHiddenOtherVote", false, Sources.Normal, Encrypted: false, [SpecialName] (object a0) =>
 		{
 			PageSetupUI.HiddenRefresh();
 		}),

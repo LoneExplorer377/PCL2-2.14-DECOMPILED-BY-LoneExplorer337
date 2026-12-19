@@ -27,10 +27,6 @@ public partial class PageOtherAbout : MyPageRight, IComponentConnector
 	[AccessedThroughProperty("ItemAboutPcl")]
 	private MyListItem _ItemAboutPcl;
 
-	[CompilerGenerated]
-	[AccessedThroughProperty("BtnAboutUpdate")]
-	private MyButton _BtnAboutUpdate;
-
 	private void Hook_PanBack(MyScrollViewer value)
 	{
 		_PanBack = value;
@@ -52,24 +48,6 @@ public partial class PageOtherAbout : MyPageRight, IComponentConnector
 	}
 
 
-	private void Hook_BtnAboutUpdate(MyButton value)
-	{
-		MyButton.ClickEventHandler obj = BtnAboutUpdate_Click;
-		MyButton myButton = _BtnAboutUpdate;
-		if (myButton != null)
-		{
-			myButton.Click -= obj;
-		}
-		_BtnAboutUpdate = value;
-		myButton = _BtnAboutUpdate;
-		if (myButton != null)
-		{
-			myButton.Click += obj;
-		}
-		
-	}
-
-
 	public PageOtherAbout()
 	{
 		Loaded += PageOtherAbout_Loaded;
@@ -78,7 +56,6 @@ public partial class PageOtherAbout : MyPageRight, IComponentConnector
 			Hook_PanBack(PanBack);
 			Hook_PanMain(PanMain);
 			Hook_ItemAboutPcl(ItemAboutPcl);
-			Hook_BtnAboutUpdate(BtnAboutUpdate);
 	}
 
 	private void PageOtherAbout_Loaded(object sender, RoutedEventArgs e)
@@ -87,7 +64,7 @@ public partial class PageOtherAbout : MyPageRight, IComponentConnector
 		if (!IsLoaded)
 		{
 			IsLoaded = true;
-			ItemAboutPcl.Info = ItemAboutPcl.Info.Replace("%VERSION%", "快照版 2.14.0.0").Replace("%VERSIONCODE%", Conversions.ToString(412)).Replace("%BRANCH%", Conversions.ToString(0));
+			ItemAboutPcl.Info = ItemAboutPcl.Info.Replace("%VERSION%", ModBase.VersionDisplay).Replace("%VERSIONCODE%", Conversions.ToString(412)).Replace("%BRANCH%", Conversions.ToString(0));
 		}
 	}
 
@@ -96,9 +73,5 @@ public partial class PageOtherAbout : MyPageRight, IComponentConnector
 		ModBase.ClipboardSet(ModBase.Identify);
 	}
 
-	private void BtnAboutUpdate_Click(object sender, MouseButtonEventArgs e)
-	{
-		ModSecret.UpdateCheckByButton();
-	}
 
 }

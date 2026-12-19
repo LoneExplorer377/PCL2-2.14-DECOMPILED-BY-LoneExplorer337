@@ -995,215 +995,6 @@ public partial class FormMain : Window, IComponentConnector
 	}
 
 
-	private void ShowUpdateLog(int LastVersion)
-	{
-		int num = 0;
-		int num2 = 0;
-		List<KeyValuePair<int, string>> list = new List<KeyValuePair<int, string>>();
-		checked
-		{
-			if (LastVersion < 412)
-			{
-				list.Add(new KeyValuePair<int, string>(5, "新增：允许修改、添加、移除、更新已安装版本的 MC 版本以及各个组件，可从版本设置中进入"));
-				list.Add(new KeyValuePair<int, string>(2, "优化：启动游戏时允许按 Esc 取消"));
-				list.Add(new KeyValuePair<int, string>(2, "优化：允许复制主页的启动日志中的内容"));
-				num += 19;
-				num2 += 26;
-			}
-			if (LastVersion < 410)
-			{
-				if (LastVersion == 409)
-				{
-					list.Add(new KeyValuePair<int, string>(1, "修复：更新 Mod 时可能更新成另一个 Mod 加载器的版本"));
-				}
-				num += 2;
-				num2 += 6;
-			}
-			if (LastVersion < 409)
-			{
-				list.Add(new KeyValuePair<int, string>(2, "优化：版本设置中，添加打开截图文件夹的快捷方式"));
-				list.Add(new KeyValuePair<int, string>(2, "优化：导出整合包时，可以勾选导出光影设置文件"));
-				num += 21;
-				num2 += 22;
-			}
-			if (LastVersion < 407)
-			{
-				if (LastVersion == 405)
-				{
-					list.Add(new KeyValuePair<int, string>(1, "修复：使用部分主页预设时崩溃"));
-					list.Add(new KeyValuePair<int, string>(1, "修复：无法删除部分文件夹"));
-					list.Add(new KeyValuePair<int, string>(1, "修复：版本设置中指定的 Java 无法被保存"));
-					num++;
-					num2 += 3;
-				}
-				num += 2;
-			}
-			if (LastVersion < 405)
-			{
-				list.Add(new KeyValuePair<int, string>(4, "新增：重做 Java 管理与相关设置，允许调整 Java 优先级、指定 Java 版本范围等"));
-				list.Add(new KeyValuePair<int, string>(3, "优化：导出整合包时允许自动导出版本文件夹中的 Java"));
-				list.Add(new KeyValuePair<int, string>(3, "优化：重做弹出提示的样式以及动画，以更符合现代 UI 审美"));
-				list.Add(new KeyValuePair<int, string>(1, "修复：可能无法安装 OptiFine 26.1.2"));
-				num += 35;
-				num2 += 17;
-			}
-			if (LastVersion < 403)
-			{
-				list.Add(new KeyValuePair<int, string>(1, "修复：Windows 7 无法正常联网"));
-				num++;
-				num2 += 2;
-			}
-			if (LastVersion < 401)
-			{
-				list.Add(new KeyValuePair<int, string>(1, "修复：可能无法更换披风"));
-				num += 8;
-				num2 += 6;
-			}
-			if (LastVersion < 399)
-			{
-				list.Add(new KeyValuePair<int, string>(2, "优化：升级框架到 .NET Framework 4.8"));
-				num += 28;
-				num2 += 19;
-			}
-			if (LastVersion < 397 && LastVersion >= 393 && LastVersion < 397)
-			{
-				list.Add(new KeyValuePair<int, string>(1, "修复：无法使用自定义隐藏主题"));
-			}
-			if (LastVersion < 395 && LastVersion == 393)
-			{
-				list.Add(new KeyValuePair<int, string>(2, "修复：部分个性化功能失效"));
-			}
-			if (LastVersion < 393)
-			{
-				list.Add(new KeyValuePair<int, string>(2, "优化：允许永久关闭启动页面的快照版提示"));
-				list.Add(new KeyValuePair<int, string>(2, "优化：下载游戏、整合包的稳定性"));
-				num++;
-				num2 += 5;
-			}
-			if (LastVersion < 390)
-			{
-				list.Add(new KeyValuePair<int, string>(1, "修复：会为部分 Forge / NeoForge 选择不支持的 Java"));
-				num2 += 4;
-			}
-			if (LastVersion < 388)
-			{
-				if (LastVersion == 386)
-				{
-					list.Add(new KeyValuePair<int, string>(2, "修复：无法使用 Java 25+ 启动 Forge"));
-				}
-				num += 4;
-				num2 += 3;
-			}
-			if (LastVersion < 386)
-			{
-				list.Add(new KeyValuePair<int, string>(2, "修复：Minecraft 使用 Java 25+ 时的一个性能问题"));
-				if (LastVersion == 384 || LastVersion == 385)
-				{
-					list.Add(new KeyValuePair<int, string>(2, "修复：无法正常重命名游戏版本"));
-				}
-				if (LastVersion == 385)
-				{
-					list.Add(new KeyValuePair<int, string>(1, "修复：无法显示 Modrinth 整合包的版本列表"));
-				}
-				num2++;
-			}
-			if (LastVersion < 385)
-			{
-				list.Add(new KeyValuePair<int, string>(2, "修复：无法下载 NeoForge 26.1"));
-				if (LastVersion == 384)
-				{
-					list.Add(new KeyValuePair<int, string>(2, "修复：下载可能失败，提示任务管理刷新线程出错"));
-					list.Add(new KeyValuePair<int, string>(2, "修复：无法保存选择的 Minecraft 文件夹"));
-					list.Add(new KeyValuePair<int, string>(1, "修复：使用中文搜索 Mod 时，部分结果会忽略筛选条件"));
-				}
-				num += 3;
-				num2 += 6;
-			}
-			if (LastVersion < 384)
-			{
-				list.Add(new KeyValuePair<int, string>(3, "优化：降低 Minecraft 的内存占用"));
-				list.Add(new KeyValuePair<int, string>(2, "修复：部分关键词搜不到资源，特别是中文 Mod 搜索经常没有结果"));
-				list.Add(new KeyValuePair<int, string>(1, "修复：老版本 Windows 无法启动游戏"));
-				list.Add(new KeyValuePair<int, string>(1, "修复：连接 Mojang 的服务可能失败，提示错误码 421"));
-				list.Add(new KeyValuePair<int, string>(1, "修复：无法访问爱发电"));
-				num += 21;
-				num2 += 14;
-			}
-			if (LastVersion < 382)
-			{
-				list.Add(new KeyValuePair<int, string>(2, "修复：下载可能完全卡住，或是下载进度反复回退"));
-				list.Add(new KeyValuePair<int, string>(1, "新增：内存管理设置，可以选择 G1GC、ZGC 或分代 ZGC"));
-				list.Add(new KeyValuePair<int, string>(1, "优化：来自 Modrinth 的文件下载速度"));
-				num += 15;
-				num2 += 16;
-			}
-			if (LastVersion < 380)
-			{
-				num += 3;
-				num2 += 13;
-			}
-			if (LastVersion < 378 && LastVersion >= 377)
-			{
-				list.Add(new KeyValuePair<int, string>(1, "修复：在版本列表中存在 OptiFine 时可能无法加载版本列表"));
-				num2 += 2;
-			}
-			if (LastVersion < 377)
-			{
-				if (LastVersion >= 373)
-				{
-					list.Add(new KeyValuePair<int, string>(5, "删除：暂时隐藏联机入口……不过只是暂时关闭，它还会回来的！"));
-				}
-				list.Add(new KeyValuePair<int, string>(3, "新增：适配新的 Minecraft 版本号系统与 Unobfuscated 版本"));
-				list.Add(new KeyValuePair<int, string>(2, "优化：巨幅优化各个下载页面和 Mod 管理页面的性能"));
-				list.Add(new KeyValuePair<int, string>(1, "优化：更换披风时会显示当前使用的披风"));
-				num += 33;
-				num2 += 29;
-			}
-			if (LastVersion < 375)
-			{
-				num += 16;
-				num2 += 4;
-			}
-			if (LastVersion < 374)
-			{
-				num += 9;
-				num2 += 7;
-			}
-			if (LastVersion < 373)
-			{
-				num += 7;
-				num2 += 10;
-			}
-			List<string> list2 = new List<string>();
-			List<KeyValuePair<int, string>> list3 = list.OrderByDescending([SpecialName] (KeyValuePair<int, string> f) => f.Key).ToList();
-			if (!list3.Any() && num == 0 && num2 == 0)
-			{
-				list2.Add("没有更新日志……");
-			}
-			int num3 = Math.Min(9, list3.Count - 1);
-			for (int num4 = 0; num4 <= num3; num4++)
-			{
-				list2.Add(list3[num4].Value);
-			}
-			if (list3.Count > 10)
-			{
-				num += list3.Count - 10;
-			}
-			if (num > 0 || num2 > 0)
-			{
-				list2.Add(((num > 0) ? (Conversions.ToString(num) + " 项小调整与修改") : "") + ((num > 0 && num2 > 0) ? "，" : "") + ((num2 > 0) ? ("修复了 " + Conversions.ToString(num2) + " 个 Bug") : "") + "，详见完整更新日志");
-			}
-			string caption = "· " + EnumerableExtensions.Join((IEnumerable)list2, "\r\n· ");
-			ModBase.RunInNewThread([SpecialName] () =>
-			{
-				if (ModMain.MyMsgBox(caption, "PCL 已更新至快照版 2.14.0.0", "确定", "完整更新日志") == 2)
-				{
-					ModBase.OpenWebsite("https://meloong.com/afd/a/LTCat?tab=feed");
-				}
-			}, "UpdateLog Output");
-		}
-	}
-
 	public FormMain()
 	{
 		Loaded += FormMain_Loaded;
@@ -1461,21 +1252,6 @@ public partial class FormMain : Window, IComponentConnector
 			ModMain.TimerMainStart();
 			ModBase.RunInNewThread([SpecialName] () =>
 			{
-				if (Settings.Get<int>("SystemEulaVersion") < 2)
-				{
-					switch (ModMain.MyMsgBox((Settings.Get<int>("SystemEulaVersion") == 0) ? "在使用 PCL 前，请先阅读用户协议与免责声明。" : string.Format("PCL 的用户协议与免责声明已更新。{0}请阅读更新后的用户协议与免责声明。", "\r\n"), "协议授权", "同意", "拒绝", "查看用户协议与免责声明", IsWarn: false, HighLight: true, ForceWait: false, null, null, [SpecialName] () =>
-					{
-						ModBase.OpenWebsite("https://shimo.im/docs/rGrd8pY8xWkt6ryW");
-					}))
-					{
-					case 1:
-						Settings.Set("SystemEulaVersion", 2);
-						break;
-					case 2:
-						EndProgram(SendWarning: false);
-						break;
-					}
-				}
 				try
 				{
 					ModJava.JavaInit();
@@ -1492,17 +1268,6 @@ public partial class FormMain : Window, IComponentConnector
 					Logger.Error(ex4, "初始化加载池运行失败", (LogBehavior)4, "E:\\Projects\\PCL\\本体代码\\Plain Craft Launcher 2\\FormMain.xaml.vb");
 					ProjectData.ClearProjectError();
 				}
-				try
-				{
-					FileUtils.Delete(Paths.Base + "PCL\\Plain Craft Launcher 2.exe", false);
-				}
-				catch (Exception ex5)
-				{
-					ProjectData.SetProjectError(ex5);
-					Exception ex6 = ex5;
-					Logger.Warn(ex6, "清理自动更新文件失败", (LogBehavior)1, "E:\\Projects\\PCL\\本体代码\\Plain Craft Launcher 2\\FormMain.xaml.vb");
-					ProjectData.ClearProjectError();
-				}
 				ModMain.Telemetry("启动");
 			}, "初始化", ThreadPriority.Lowest);
 			Logger.Info($"第三阶段加载用时：{ModBase.GetTimeMs() - ModBase.ApplicationStartTick} ms", (LogBehavior)0, "E:\\Projects\\PCL\\本体代码\\Plain Craft Launcher 2\\FormMain.xaml.vb");
@@ -1513,11 +1278,7 @@ public partial class FormMain : Window, IComponentConnector
 	{
 		Settings.Set("SystemCount", checked(Settings.Get<int>("SystemCount") + 1));
 		int num = Settings.Get<int>("SystemCount");
-		if (num == 1)
-		{
-			ModMain.MyMsgBox("欢迎使用 PCL 快照版！\r\n快照版包含尚未在正式版发布的测试性功能，仅用于赞助者本人尝鲜。所以请不要发给其他人或者用于制作整合包哦！\r\n如果你并非通过赞助或赞助者本人邀请进群获得的本程序，那么可能是有人在违规传播，记得提醒他一下啦。", "快照版使用说明");
-		}
-		if (Settings.Get<int>("SystemCount") >= 99 && ModSecret.ThemeUnlock(6, ShowDoubleHint: false))
+		if (num >= 99 && ModSecret.ThemeUnlock(6, ShowDoubleHint: false))
 		{
 			ModMain.MyMsgBox("你已经使用了 99 次 PCL 啦，感谢你长期以来的支持！\r\n隐藏主题 铁杆粉 已解锁！");
 		}
@@ -1594,10 +1355,6 @@ public partial class FormMain : Window, IComponentConnector
 		{
 			Settings.Reset("LaunchAdvanceJvm");
 			Logger.Info("已重置 JVM 参数设置", (LogBehavior)0, "E:\\Projects\\PCL\\本体代码\\Plain Craft Launcher 2\\FormMain.xaml.vb");
-		}
-		if (LastVersionCode > 0 && num < 412)
-		{
-			ShowUpdateLog(num);
 		}
 	}
 
@@ -1728,7 +1485,7 @@ public partial class FormMain : Window, IComponentConnector
 							case 4:
 								goto IL_001d;
 							case 5:
-								goto IL_0026;
+								goto IL_002e;
 							case 6:
 								goto IL_002e;
 							case 7:
@@ -1776,14 +1533,6 @@ public partial class FormMain : Window, IComponentConnector
 						goto IL_001d;
 						IL_001d:
 						num2 = 4;
-						if (ModSecret.IsUpdateWaitingRestart)
-						{
-							goto IL_0026;
-						}
-						goto IL_002e;
-						IL_0026:
-						num2 = 5;
-						ModSecret.UpdateRestart(TriggerRestartAndByEnd: false);
 						goto IL_002e;
 						IL_002e:
 						num2 = 6;
@@ -1801,11 +1550,10 @@ public partial class FormMain : Window, IComponentConnector
 						goto IL_007d;
 						IL_003d:
 						num2 = 8;
-						ModMain.FeedbackInfo();
+						ModMain.LogEnvironmentInfo();
 						goto IL_0044;
 						IL_0044:
 						num2 = 9;
-						Logger.Info("请在 https://github.com/Meloong-Git/PCL/issues 提交错误报告，以便于作者解决此问题！", (LogBehavior)0, "E:\\Projects\\PCL\\本体代码\\Plain Craft Launcher 2\\FormMain.xaml.vb");
 						goto IL_0057;
 						IL_0057:
 						num2 = 10;

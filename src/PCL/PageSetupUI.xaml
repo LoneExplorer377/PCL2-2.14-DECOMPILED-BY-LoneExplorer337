@@ -435,12 +435,6 @@
             <local:MyCheckBox x:Name="CheckHiddenOtherTest" Height="22" VerticalAlignment="Center" Row="3" Column="4" Text="百宝箱" local:SettingService.Key="UiHiddenOtherTest">
               <!--Unknown connection ID: 92-->
             </local:MyCheckBox>
-            <local:MyCheckBox x:Name="CheckHiddenOtherFeedback" Height="22" VerticalAlignment="Center" Row="3" Column="5" Text="反馈" local:SettingService.Key="UiHiddenOtherFeedback">
-              <!--Unknown connection ID: 93-->
-            </local:MyCheckBox>
-            <local:MyCheckBox x:Name="CheckHiddenOtherVote" Height="22" VerticalAlignment="Center" Row="3" Column="6" Text="新功能投票" local:SettingService.Key="UiHiddenOtherVote">
-              <!--Unknown connection ID: 94-->
-            </local:MyCheckBox>
             <TextBlock Grid.Row="4" VerticalAlignment="Center" HorizontalAlignment="Left" Text="特定功能" />
             <local:MyCheckBox x:Name="CheckLauncherEmail" Height="22" VerticalAlignment="Center" Row="4" Column="2" Text="邮箱隐藏" local:SettingService.Key="UiLauncherEmail" ToolTip="隐藏第三方登录的账号邮箱显示，以避免隐私泄露。&#xA;此选项的更改将在重启启动器后生效。">
               <!--Unknown connection ID: 95-->

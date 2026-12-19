@@ -378,14 +378,6 @@ public partial class PageSetupUI : MyPageRight, IComponentConnector
 	private MyCheckBox _CheckHiddenOtherTest;
 
 	[CompilerGenerated]
-	[AccessedThroughProperty("CheckHiddenOtherFeedback")]
-	private MyCheckBox _CheckHiddenOtherFeedback;
-
-	[CompilerGenerated]
-	[AccessedThroughProperty("CheckHiddenOtherVote")]
-	private MyCheckBox _CheckHiddenOtherVote;
-
-	[CompilerGenerated]
 	[AccessedThroughProperty("CheckLauncherEmail")]
 	private MyCheckBox _CheckLauncherEmail;
 
@@ -1323,38 +1315,6 @@ public partial class PageSetupUI : MyPageRight, IComponentConnector
 		}
 	}
 
-	private void Hook_CheckHiddenOtherFeedback(MyCheckBox value)
-	{
-		MyCheckBox.ChangeEventHandler value2 = HiddenOtherNet;
-		MyCheckBox myCheckBox = _CheckHiddenOtherFeedback;
-		if (myCheckBox != null)
-		{
-			myCheckBox.Change -= value2;
-		}
-		_CheckHiddenOtherFeedback = value;
-		myCheckBox = _CheckHiddenOtherFeedback;
-		if (myCheckBox != null)
-		{
-			myCheckBox.Change += value2;
-		}
-	}
-
-	private void Hook_CheckHiddenOtherVote(MyCheckBox value)
-	{
-		MyCheckBox.ChangeEventHandler value2 = HiddenOtherNet;
-		MyCheckBox myCheckBox = _CheckHiddenOtherVote;
-		if (myCheckBox != null)
-		{
-			myCheckBox.Change -= value2;
-		}
-		_CheckHiddenOtherVote = value;
-		myCheckBox = _CheckHiddenOtherVote;
-		if (myCheckBox != null)
-		{
-			myCheckBox.Change += value2;
-		}
-	}
-
 	private void Hook_CheckLauncherEmail(MyCheckBox value)
 	{
 		_CheckLauncherEmail = value;
@@ -1486,8 +1446,6 @@ public partial class PageSetupUI : MyPageRight, IComponentConnector
 		Hook_CheckHiddenOtherHelp(CheckHiddenOtherHelp);
 		Hook_CheckHiddenOtherAbout(CheckHiddenOtherAbout);
 		Hook_CheckHiddenOtherTest(CheckHiddenOtherTest);
-		Hook_CheckHiddenOtherFeedback(CheckHiddenOtherFeedback);
-		Hook_CheckHiddenOtherVote(CheckHiddenOtherVote);
 		Hook_CheckLauncherEmail(CheckLauncherEmail);
 		Hook_CheckHiddenFunctionSelect(CheckHiddenFunctionSelect);
 		Hook_CheckHiddenFunctionModUpdate(CheckHiddenFunctionModUpdate);
@@ -2133,19 +2091,9 @@ public partial class PageSetupUI : MyPageRight, IComponentConnector
 				{
 					num2++;
 				}
-				if (!Settings.Get<bool>("UiHiddenOtherFeedback"))
-				{
-					num2++;
-				}
-				if (!Settings.Get<bool>("UiHiddenOtherVote"))
-				{
-					num2++;
-				}
 				if (ModMain.FrmOtherLeft != null)
 				{
 					ModMain.FrmOtherLeft.ItemHelp.Visibility = ((!HiddenForceShow && Settings.Get<bool>("UiHiddenOtherHelp")) ? Visibility.Collapsed : Visibility.Visible);
-					ModMain.FrmOtherLeft.ItemFeedback.Visibility = ((!HiddenForceShow && Settings.Get<bool>("UiHiddenOtherFeedback")) ? Visibility.Collapsed : Visibility.Visible);
-					ModMain.FrmOtherLeft.ItemVote.Visibility = ((!HiddenForceShow && Settings.Get<bool>("UiHiddenOtherVote")) ? Visibility.Collapsed : Visibility.Visible);
 					ModMain.FrmOtherLeft.ItemAbout.Visibility = ((!HiddenForceShow && Settings.Get<bool>("UiHiddenOtherAbout")) ? Visibility.Collapsed : Visibility.Visible);
 					ModMain.FrmOtherLeft.ItemTest.Visibility = ((!HiddenForceShow && Settings.Get<bool>("UiHiddenOtherTest")) ? Visibility.Collapsed : Visibility.Visible);
 					ModMain.FrmOtherLeft.PanItem.Visibility = ((num2 < 2 && !HiddenForceShow) ? Visibility.Collapsed : Visibility.Visible);
@@ -2231,16 +2179,12 @@ public partial class PageSetupUI : MyPageRight, IComponentConnector
 		{
 			CheckHiddenOtherAbout.Checked = true;
 			CheckHiddenOtherTest.Checked = true;
-			CheckHiddenOtherFeedback.Checked = true;
-			CheckHiddenOtherVote.Checked = true;
 			CheckHiddenOtherHelp.Checked = true;
 		}
-		else if (Settings.Get<bool>("UiHiddenOtherHelp") && Settings.Get<bool>("UiHiddenOtherAbout") && Settings.Get<bool>("UiHiddenOtherTest") && Settings.Get<bool>("UiHiddenOtherVote") && Settings.Get<bool>("UiHiddenOtherFeedback"))
+		else if (Settings.Get<bool>("UiHiddenOtherHelp") && Settings.Get<bool>("UiHiddenOtherAbout") && Settings.Get<bool>("UiHiddenOtherTest"))
 		{
 			CheckHiddenOtherAbout.Checked = false;
 			CheckHiddenOtherTest.Checked = false;
-			CheckHiddenOtherFeedback.Checked = false;
-			CheckHiddenOtherVote.Checked = false;
 			CheckHiddenOtherHelp.Checked = false;
 		}
 	}
@@ -2254,21 +2198,6 @@ public partial class PageSetupUI : MyPageRight, IComponentConnector
 		else
 		{
 			CheckHiddenPageOther.Checked = false;
-		}
-		if (user && Settings.Get<bool>("UiHiddenOtherHelp") && Settings.Get<bool>("UiHiddenOtherAbout") && Settings.Get<bool>("UiHiddenOtherTest"))
-		{
-			CheckHiddenOtherFeedback.Checked = true;
-			CheckHiddenOtherVote.Checked = true;
-		}
-	}
-
-	private void HiddenOtherNet(object sender, bool user)
-	{
-		if (user && Settings.Get<bool>("UiHiddenOtherHelp") && Settings.Get<bool>("UiHiddenOtherAbout") && Settings.Get<bool>("UiHiddenOtherTest") && (!Settings.Get<bool>("UiHiddenOtherFeedback") || !Settings.Get<bool>("UiHiddenOtherVote")))
-		{
-			CheckHiddenOtherAbout.Checked = false;
-			CheckHiddenOtherTest.Checked = false;
-			CheckHiddenOtherHelp.Checked = false;
 		}
 	}
 

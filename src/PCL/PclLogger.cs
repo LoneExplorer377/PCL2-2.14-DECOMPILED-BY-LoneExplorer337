@@ -54,20 +54,8 @@ public class PclLogger : FileLogger
 			ModMain.Hint(raw, ModMain.HintType.Red, Log: false);
 			break;
 		case 3:
-			ModMain.MyMsgBox(raw2, "错误", "确定", "", "", IsWarn: true);
-			break;
 		case 4:
-			if (PageSetupSystem.IsLauncherNewest() == true)
-			{
-				if (ModMain.MyMsgBox(raw2 + "\r\n\r\n是否反馈此问题？如果不反馈，这个问题可能永远无法得到解决！", "错误", "反馈", "取消", "", IsWarn: true) == 1)
-				{
-					ModMain.Feedback(ShowMsgbox: false, ForceOpenLog: true);
-				}
-			}
-			else
-			{
-				ModMain.MyMsgBox(raw2 + "\r\n\r\n将 PCL 更新至最新版或许可以解决这个问题……", "错误", "确定", "", "", IsWarn: true);
-			}
+			ModMain.MyMsgBox(raw2, "错误", "确定", "", "", IsWarn: true);
 			break;
 		case 5:
 		{
@@ -100,17 +88,7 @@ public class PclLogger : FileLogger
 			if (_0024STATIC_0024HandleBehavior_00242041EE1181E91280CD_0024FirstTrigger)
 			{
 				_0024STATIC_0024HandleBehavior_00242041EE1181E91280CD_0024FirstTrigger = false;
-				if (PageSetupSystem.IsLauncherNewest() == true)
-				{
-					if (Interaction.MsgBox(raw2 + "\r\n\r\n是否反馈此问题？如果不反馈，这个问题可能永远无法得到解决！", MsgBoxStyle.YesNo | MsgBoxStyle.Critical, "错误") == MsgBoxResult.Yes)
-					{
-						ModMain.Feedback(ShowMsgbox: false, ForceOpenLog: true);
-					}
-				}
-				else
-				{
-					Interaction.MsgBox(raw2 + "\r\n\r\n将 PCL 更新至最新版或许可以解决这个问题……", MsgBoxStyle.Critical, "错误");
-				}
+				Interaction.MsgBox(raw2, MsgBoxStyle.Critical, "错误");
 			}
 			else
 			{

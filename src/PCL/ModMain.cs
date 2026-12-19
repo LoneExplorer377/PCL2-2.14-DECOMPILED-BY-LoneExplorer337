@@ -1314,8 +1314,8 @@ public static class ModMain
 		}
 		Text = Text.Replace("{pcl_version}", _0024STATIC_0024ArgumentReplace_002403EE151280F92EE2_0024Replacer("2.14.0.0"));
 		Text = Text.Replace("{pcl_version_code}", _0024STATIC_0024ArgumentReplace_002403EE151280F92EE2_0024Replacer(Conversions.ToString(412)));
-		Text = Text.Replace("{pcl_version_branch}", _0024STATIC_0024ArgumentReplace_002403EE151280F92EE2_0024Replacer("快照版"));
-		Text = Text.Replace("{pcl_build_type}", _0024STATIC_0024ArgumentReplace_002403EE151280F92EE2_0024Replacer(ModBase.BuildTypes.Snapshot.ToString()));
+		Text = Text.Replace("{pcl_version_branch}", _0024STATIC_0024ArgumentReplace_002403EE151280F92EE2_0024Replacer(ModBase.BuildTypeDisplay));
+		Text = Text.Replace("{pcl_build_type}", _0024STATIC_0024ArgumentReplace_002403EE151280F92EE2_0024Replacer(ModBase.BuildTypeDisplay));
 		Text = Text.Replace("{pcl_branch}", _0024STATIC_0024ArgumentReplace_002403EE151280F92EE2_0024Replacer("Official"));
 		Text = Text.Replace("{identify}", _0024STATIC_0024ArgumentReplace_002403EE151280F92EE2_0024Replacer(ModBase.Identify));
 		Text = Text.Replace("{path}", _0024STATIC_0024ArgumentReplace_002403EE151280F92EE2_0024Replacer(Paths.Base));
@@ -1455,95 +1455,8 @@ public static class ModMain
 		return text;
 	}
 
-	public static void Feedback(bool ShowMsgbox = true, bool ForceOpenLog = false)
-	{
-		int try0000_dispatch = -1;
-		int num3 = default;
-		int num = default;
-		int num2 = default;
-		while (true)
-		{
-			try
-			{
-				/*Note: ILSpy has introduced the following switch to emulate a goto from catch-block to try-block*/;
-				switch (try0000_dispatch)
-				{
-				default:
-					ProjectData.ClearProjectError();
-					num3 = 1;
-					goto IL_0007;
-				case 137:
-					{
-						num = num2;
-						switch (num3)
-						{
-						case 1:
-							break;
-						default:
-							goto end_IL_0000;
-						}
-						int num4 = num + 1;
-						num = 0;
-						switch (num4)
-						{
-						case 1:
-							break;
-						case 2:
-							goto IL_0007;
-						case 3:
-							goto IL_000e;
-						case 4:
-							goto IL_003d;
-						case 5:
-							goto end_IL_0000_2;
-						default:
-							goto end_IL_0000;
-						case 6:
-							goto end_IL_0000_3;
-						}
-						goto default;
-					}
-					IL_003d:
-					num2 = 4;
-					ModBase.OpenExplorer(Paths.Base + "PCL\\Log1.txt");
-					break;
-					IL_0007:
-					num2 = 2;
-					FeedbackInfo();
-					goto IL_000e;
-					IL_000e:
-					num2 = 3;
-					if (!ForceOpenLog && (!ShowMsgbox || MyMsgBox("若你在汇报一个 Bug，请点击 打开文件夹 按钮，并上传 Log(1~5).txt 中包含错误信息的文件。\r\n游戏崩溃一般与启动器无关，请不要因为游戏崩溃而提交反馈。", "反馈提交提醒", "打开文件夹", "不需要") != 1))
-					{
-						break;
-					}
-					goto IL_003d;
-					end_IL_0000_2:
-					break;
-				}
-				num2 = 5;
-				ModBase.OpenWebsite("https://github.com/Meloong-Git/PCL/issues/");
-				break;
-				end_IL_0000:;
-			}
-			catch (Exception ex) when ((num3 != 0) & (num == 0))
-			{
-				ProjectData.SetProjectError(ex);
-				try0000_dispatch = 137;
-				continue;
-			}
-			throw ProjectData.CreateProjectError(-2146828237);
-			continue;
-			end_IL_0000_3:
-			break;
-		}
-		if (num != 0)
-		{
-			ProjectData.ClearProjectError();
-		}
-	}
 
-	public static void FeedbackInfo()
+	public static void LogEnvironmentInfo()
 	{
 		int try0000_dispatch = -1;
 		int num3 = default;

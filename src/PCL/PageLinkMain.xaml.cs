@@ -882,7 +882,7 @@ public partial class PageLinkMain : MyPageRight, IComponentConnector
 		}
 		if (Code.Length >= 23 && Code[17] == '-' && ModBase.Val(Code.Substring(18, 2)) > 2.0)
 		{
-			return "你的 PCL 版本太老了，请在更新 PCL 之后再联机！";
+			return "当前 PCL 版本不支持此联机功能。";
 		}
 		return null;
 	}
@@ -1127,7 +1127,7 @@ public partial class PageLinkMain : MyPageRight, IComponentConnector
 		}
 		if (((JObject)ModSecret.ServerConfig["Link"]).ContainsKey("MinVersionCode") && 412 < ModSecret.ServerConfig["Link"][(object)"MinVersionCode"].ToObject<int>())
 		{
-			throw new Exception("$你的 PCL 版本太老了，请在更新 PCL 之后再联机！");
+			throw new Exception("$当前 PCL 版本不支持此联机功能。");
 		}
 	}
 

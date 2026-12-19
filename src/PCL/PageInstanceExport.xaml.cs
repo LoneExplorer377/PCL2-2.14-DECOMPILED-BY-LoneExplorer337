@@ -1098,7 +1098,7 @@ public partial class PageInstanceExport : MyPageRight, IRefreshable, IComponentC
 				list.Add($"# 当版本设置中选择了 {ModBase.vbLQ}使用版本文件夹中的 Java{ModBase.vbRQ} 时，是否打包版本文件夹中的 Java。");
 				list.Add("IncludeJava:" + Conversions.ToString(CheckOptionsJava.Checked));
 				list.Add("");
-				list.Add("# 是否打包正式版 PCL，以便没有启动器的玩家安装整合包。");
+				list.Add("# 是否打包当前使用的 PCL，以便没有启动器的玩家使用整合包。");
 				list.Add("IncludeLauncher:" + Conversions.ToString(CheckOptionsPcl.Checked));
 				list.Add("");
 				list.Add("# 是否打包 PCL 个性化内容，例如功能隐藏设置、主页、背景音乐和图片等。");
@@ -1267,10 +1267,10 @@ public partial class PageInstanceExport : MyPageRight, IRefreshable, IComponentC
 		List<ModLoader.LoaderBase> list4 = new List<ModLoader.LoaderBase>();
 		if (flag4)
 		{
-			list4.Add(new ModLoader.LoaderTask<int, int>("下载 PCL 正式版", [SpecialName] (ModLoader.LoaderTask<int, int> Loader) =>
+			list4.Add(new ModLoader.LoaderTask<int, int>("打包当前 PCL", [SpecialName] (ModLoader.LoaderTask<int, int> Loader) =>
 			{
-				ModSecret.DownloadLatestPCL(Loader);
-				FileUtils.Copy(ModBase.PathTemp + "Latest.exe", text5 + "Plain Craft Launcher.exe");
+				FileUtils.Copy(ModBase.PathExe, text5 + "Plain Craft Launcher.exe");
+				Loader.Progress = 1.0;
 			})
 			{
 				ProgressWeight = 0.5,

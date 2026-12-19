@@ -785,8 +785,8 @@ public class PageDownloadModify : PageDownloadInstall
 		McInstallManifest val = Configs.McInstallManifest.Get((IConfigProvider)(object)CS_0024_003C_003E8__locals85._0024VB_0024Local_Task.Input.Config);
 		if (val != null && val.SchemaVersion > 1)
 		{
-			Logger.Warn($"安装清单由更新版本的 PCL 创建（清单版本：{val.SchemaVersion}，当前版本：{1}）", (LogBehavior)1, "E:\\Projects\\PCL\\本体代码\\Plain Craft Launcher 2\\Pages\\PageDownload\\PageDownloadModify.vb");
-			throw new Exception("更新 PCL 后才能修改它！点击【设置 → 其他 → 检查更新】以更新。");
+			Logger.Warn($"安装清单由较新版本的 PCL 创建（清单版本：{val.SchemaVersion}，当前版本：{1}）", (LogBehavior)1, "E:\\Projects\\PCL\\本体代码\\Plain Craft Launcher 2\\Pages\\PageDownload\\PageDownloadModify.vb");
+			throw new Exception("此安装清单由较新的 PCL 创建，当前版本无法修改它。");
 		}
 		if (val != null)
 		{

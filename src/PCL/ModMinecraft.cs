@@ -519,7 +519,7 @@ public sealed class ModMinecraft
 			//IL_00ab: Unknown result type (might be due to invalid IL or missing references)
 			//IL_00b5: Expected Obj, but got Unknown
 			_Name = null;
-			Info = "该版本未被加载，请向作者反馈此问题";
+			Info = "该版本未被加载，请检查版本文件是否完整或查看日志了解详情";
 			State = McInstanceState.Error;
 			IsStar = false;
 			DisplayType = McInstanceCardType.Auto;
@@ -846,7 +846,7 @@ public sealed class ModMinecraft
 			case McInstanceState.Error:
 				return Info;
 			default:
-				return "发生了未知错误，请向作者反馈此问题";
+				return "发生了未知错误，请查看日志了解详情";
 			}
 			return (text2 + text).Replace("_", "-");
 		}

@@ -36,8 +36,7 @@ public class CustomEvent : DependencyObject
 		写入设置,
 		修改变量,
 		写入变量,
-		加入房间,
-		检查更新
+		加入房间
 	}
 
 	public static readonly DependencyProperty TypeProperty = DependencyProperty.Register("Type", typeof(EventType), typeof(CustomEvent), new PropertyMetadata(EventType.None));
@@ -359,11 +358,8 @@ public class CustomEvent : DependencyObject
 					}
 				});
 				break;
-			case EventType.检查更新:
-				ModSecret.UpdateCheckByButton();
-				break;
 			default:
-				ModMain.MyMsgBox("未知的事件类型：" + Conversions.ToString((int)Type) + "\r\n请检查事件类型填写是否正确，或者 PCL 是否为最新版本。", "事件执行失败");
+				ModMain.MyMsgBox("未知的事件类型：" + Conversions.ToString((int)Type) + "\r\n请检查事件类型填写是否正确。", "事件执行失败");
 				break;
 			}
 		}

@@ -2855,7 +2855,7 @@ public sealed class ModLaunch
 	{
 		McLaunchLog("", (LogLevel)1);
 		McLaunchLog("~ 基础参数 ~", (LogLevel)1);
-		McLaunchLog("PCL 版本：快照版 2.14.0.0 (" + Conversions.ToString(412) + ")", (LogLevel)1);
+		McLaunchLog($"PCL 版本：{ModBase.VersionDisplay} ({ModBase.VersionCode})", (LogLevel)1);
 		McLaunchLog(string.Format("游戏版本：{0}（{1}，Drop {2}{3}）", ModMinecraft.McInstanceSelected.VersionDisplayName(), ModMinecraft.McInstanceSelected.Version.Vanilla, ModMinecraft.McInstanceSelected.Version.Drop, ModMinecraft.McInstanceSelected.Version.Reliable ? "" : "，无法完全确定"), (LogLevel)1);
 		McLaunchLog("资源版本：" + ModMinecraft.McAssetsGetIndexName(ModMinecraft.McInstanceSelected), (LogLevel)1);
 		McLaunchLog("版本继承：" + ((Operators.CompareString(ModMinecraft.McInstanceSelected.InheritName, "", TextCompare: false) == 0) ? "无" : ModMinecraft.McInstanceSelected.InheritName), (LogLevel)1);

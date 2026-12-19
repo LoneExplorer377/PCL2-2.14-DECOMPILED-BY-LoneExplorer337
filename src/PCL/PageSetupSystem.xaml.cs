@@ -67,28 +67,12 @@ public partial class PageSetupSystem : MyPageRight, IComponentConnector
 	private MyCheckBox _CheckHelpChinese;
 
 	[CompilerGenerated]
-	[AccessedThroughProperty("ComboSystemUpdate")]
-	private MyComboBox _ComboSystemUpdate;
-
-	[CompilerGenerated]
-	[AccessedThroughProperty("ItemSystemUpdateDownload")]
-	private MyComboBoxItem _ItemSystemUpdateDownload;
-
-	[CompilerGenerated]
-	[AccessedThroughProperty("ComboSystemActivity")]
-	private MyComboBox _ComboSystemActivity;
-
-	[CompilerGenerated]
 	[AccessedThroughProperty("TextSystemCache")]
 	private MyTextBox _TextSystemCache;
 
 	[CompilerGenerated]
 	[AccessedThroughProperty("CheckSystemTelemetry")]
 	private MyCheckBox _CheckSystemTelemetry;
-
-	[CompilerGenerated]
-	[AccessedThroughProperty("BtnSystemUpdate")]
-	private MyButton _BtnSystemUpdate;
 
 	[CompilerGenerated]
 	[AccessedThroughProperty("BtnSystemSettingExp")]
@@ -223,49 +207,6 @@ public partial class PageSetupSystem : MyPageRight, IComponentConnector
 	}
 
 
-	private void Hook_ComboSystemUpdate(MyComboBox value)
-	{
-		SelectionChangedEventHandler value2 = ComboSystemUpdate_SelectionChanged;
-		MyComboBox myComboBox = _ComboSystemUpdate;
-		if (myComboBox != null)
-		{
-			myComboBox.SelectionChanged -= value2;
-		}
-		_ComboSystemUpdate = value;
-		myComboBox = _ComboSystemUpdate;
-		if (myComboBox != null)
-		{
-			myComboBox.SelectionChanged += value2;
-		}
-		
-	}
-
-
-	private void Hook_ItemSystemUpdateDownload(MyComboBoxItem value)
-	{
-		_ItemSystemUpdateDownload = value;
-		
-	}
-
-
-	private void Hook_ComboSystemActivity(MyComboBox value)
-	{
-		SelectionChangedEventHandler value2 = ComboSystemActivity_SelectionChanged;
-		MyComboBox myComboBox = _ComboSystemActivity;
-		if (myComboBox != null)
-		{
-			myComboBox.SelectionChanged -= value2;
-		}
-		_ComboSystemActivity = value;
-		myComboBox = _ComboSystemActivity;
-		if (myComboBox != null)
-		{
-			myComboBox.SelectionChanged += value2;
-		}
-		
-	}
-
-
 	private void Hook_TextSystemCache(MyTextBox value)
 	{
 		_TextSystemCache = value;
@@ -276,24 +217,6 @@ public partial class PageSetupSystem : MyPageRight, IComponentConnector
 	private void Hook_CheckSystemTelemetry(MyCheckBox value)
 	{
 		_CheckSystemTelemetry = value;
-		
-	}
-
-
-	private void Hook_BtnSystemUpdate(MyButton value)
-	{
-		MyButton.ClickEventHandler obj = BtnSystemUpdate_Click;
-		MyButton myButton = _BtnSystemUpdate;
-		if (myButton != null)
-		{
-			myButton.Click -= obj;
-		}
-		_BtnSystemUpdate = value;
-		myButton = _BtnSystemUpdate;
-		if (myButton != null)
-		{
-			myButton.Click += obj;
-		}
 		
 	}
 
@@ -406,12 +329,8 @@ public partial class PageSetupSystem : MyPageRight, IComponentConnector
 			Hook_CheckUpdateRelease(CheckUpdateRelease);
 			Hook_CheckUpdateSnapshot(CheckUpdateSnapshot);
 			Hook_CheckHelpChinese(CheckHelpChinese);
-			Hook_ComboSystemUpdate(ComboSystemUpdate);
-			Hook_ItemSystemUpdateDownload(ItemSystemUpdateDownload);
-			Hook_ComboSystemActivity(ComboSystemActivity);
 			Hook_TextSystemCache(TextSystemCache);
 			Hook_CheckSystemTelemetry(CheckSystemTelemetry);
-			Hook_BtnSystemUpdate(BtnSystemUpdate);
 			Hook_BtnSystemSettingExp(BtnSystemSettingExp);
 			Hook_BtnSystemSettingImp(BtnSystemSettingImp);
 			Hook_CardDebug(CardDebug);
@@ -425,7 +344,6 @@ public partial class PageSetupSystem : MyPageRight, IComponentConnector
 	private void PageSetupSystem_Loaded(object sender, RoutedEventArgs e)
 	{
 		PanBack.ScrollToHome();
-		ItemSystemUpdateDownload.Content = "在有新版本时自动下载";
 		if (_0024STATIC_0024PageSetupSystem_Loaded_002420211C128141_0024IsLoaded_0024Init == null)
 		{
 			Interlocked.CompareExchange(ref _0024STATIC_0024PageSetupSystem_Loaded_002420211C128141_0024IsLoaded_0024Init, new StaticLocalInitFlag(), null);
@@ -521,50 +439,6 @@ public partial class PageSetupSystem : MyPageRight, IComponentConnector
 		{
 			ModMain.Hint("部分调试信息将在刷新或启动器重启后切换显示！", ModMain.HintType.Blue, Log: false);
 		}
-	}
-
-	private void ComboSystemActivity_SelectionChanged(object sender, SelectionChangedEventArgs e)
-	{
-		if (ModAnimation.AniControlEnabled == 0 && ComboSystemActivity.SelectedIndex == 2 && ModMain.MyMsgBox("若选择此项，即使在将来出现严重问题时，你也无法获取相关通知。\r\n例如，如果发现某个版本游戏存在严重 Bug，你可能就会因为无法得到通知而导致无法预知的后果。\r\n\r\n一般选择 仅在有重要通知时显示公告 就可以让你尽量不受打扰了。\r\n除非你在制作服务器整合包，或时常手动更新启动器，否则极度不推荐选择此项！", "警告", "我知道我在做什么", "取消", "", IsWarn: true) == 2 && e.RemovedItems.Count > 0)
-		{
-			ComboSystemActivity.SelectedItem = RuntimeHelpers.GetObjectValue(e.RemovedItems[0]);
-		}
-	}
-
-	private void ComboSystemUpdate_SelectionChanged(object sender, SelectionChangedEventArgs e)
-	{
-		if (ModAnimation.AniControlEnabled == 0 && ComboSystemUpdate.SelectedIndex == 3 && ModMain.MyMsgBox("若选择此项，即使在启动器将来出现严重问题时，你也无法获取更新并获得修复。\r\n例如，如果官方修改了登录方式，从而导致现有启动器无法登录，你可能就会因为无法更新而无法开始游戏。\r\n\r\n一般选择 仅在有重大漏洞更新时显示提示 就可以让你尽量不受打扰了。\r\n除非你在制作服务器整合包，或时常手动更新启动器，否则极度不推荐选择此项！", "警告", "我知道我在做什么", "取消", "", IsWarn: true) == 2 && e.RemovedItems.Count > 0)
-		{
-			ComboSystemUpdate.SelectedItem = RuntimeHelpers.GetObjectValue(e.RemovedItems[0]);
-		}
-	}
-
-	private void BtnSystemUpdate_Click(object sender, EventArgs e)
-	{
-		ModSecret.UpdateCheckByButton();
-	}
-
-	public static bool? IsLauncherNewest()
-	{
-		bool? result;
-		try
-		{
-			string text = FileUtils.TryReadAsString(ModBase.PathTemp + "Cache\\Notice.cfg", (Encoding)null, (Type)null) ?? "";
-			if (StringExtensions.Split(text, "|", false).Count() >= 3)
-			{
-				return Conversions.ToDouble(StringExtensions.Split(text, "|", false)[1]) <= 412.0;
-			}
-			result = null;
-		}
-		catch (Exception ex)
-		{
-			ProjectData.SetProjectError(ex);
-			Exception ex2 = ex;
-			Logger.Error(ex2, "确认启动器更新失败", (LogBehavior)4, "E:\\Projects\\PCL\\本体代码\\Plain Craft Launcher 2\\Pages\\PageSetup\\PageSetupSystem.xaml.vb");
-			result = null;
-			ProjectData.ClearProjectError();
-		}
-		return result;
 	}
 
 	private void BtnSystemSettingExp_Click(object sender, MouseButtonEventArgs e)

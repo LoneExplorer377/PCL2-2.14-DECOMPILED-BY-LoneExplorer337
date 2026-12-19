@@ -64,7 +64,7 @@ public partial class Application : System.Windows.Application
 
 				MeloongCore.Wpf.Main.Init();
 
-				if (!e.Args.Contains("--update") && !e.Args.Contains("--gpu") && !e.Args.Contains("--memory"))
+				if (!e.Args.Contains("--gpu") && !e.Args.Contains("--memory"))
 				{
 					WaitingMutex(e);
 
@@ -106,12 +106,7 @@ public partial class Application : System.Windows.Application
 				}
 				if (e.Args.Length > 0)
 				{
-					if (Operators.CompareString(e.Args[0], "--update", TextCompare: false) == 0)
-					{
-						ModSecret.UpdateReplace(Conversions.ToInteger(e.Args[1]), e.Args[2].Trim('"'), e.Args[3].Trim('"'), Conversions.ToBoolean(e.Args[4]));
-						Environment.Exit(5);
-					}
-					else if (Operators.CompareString(e.Args[0], "--gpu", TextCompare: false) == 0)
+					if (Operators.CompareString(e.Args[0], "--gpu", TextCompare: false) == 0)
 					{
 						try
 						{
@@ -211,7 +206,7 @@ public partial class Application : System.Windows.Application
 					ModMain.FrmStart = new SplashScreen("Images\\icon.ico");
 					ModMain.FrmStart.Show(autoClose: false, topMost: true);
 				}
-				Logger.Info(string.Format("程序版本：{0} ({1}{2})", "快照版 2.14.0.0", 412, ""), (LogBehavior)0, "E:\\Projects\\PCL\\本体代码\\Plain Craft Launcher 2\\Application.xaml.vb");
+				Logger.Info(string.Format("程序版本：{0} ({1}{2})", ModBase.VersionDisplay, ModBase.VersionCode, ""), (LogBehavior)0, "E:\\Projects\\PCL\\本体代码\\Plain Craft Launcher 2\\Application.xaml.vb");
 				Logger.Info(string.Format("识别码：{0}{1}", ModBase.Identify, ModSecret.ThemeCheckOne(9) ? "，已解锁反馈主题" : "，未解锁反馈主题"), (LogBehavior)0, "E:\\Projects\\PCL\\本体代码\\Plain Craft Launcher 2\\Application.xaml.vb");
 				Logger.Info($"程序路径：{ModBase.PathExe}", (LogBehavior)0, "E:\\Projects\\PCL\\本体代码\\Plain Craft Launcher 2\\Application.xaml.vb");
 				Logger.Info($"系统编码：{Encoding.Default.HeaderName} ({Encoding.Default.CodePage}, GBK={ModBase.IsGBKEncoding})", (LogBehavior)0, "E:\\Projects\\PCL\\本体代码\\Plain Craft Launcher 2\\Application.xaml.vb");
@@ -444,7 +439,7 @@ public partial class Application : System.Windows.Application
 					goto IL_010a;
 					IL_00bb:
 					num2 = 13;
-					ModMain.FeedbackInfo();
+					ModMain.LogEnvironmentInfo();
 					goto IL_00c3;
 					end_IL_0000_2:
 					break;

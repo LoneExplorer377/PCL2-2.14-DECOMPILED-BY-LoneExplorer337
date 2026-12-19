@@ -36,9 +36,6 @@ public partial class PageLaunchRight : MyPageRight, IRefreshable, IDispatcherUnh
 	[AccessedThroughProperty("PanMain")]
 	private StackPanel _PanMain;
 
-	[CompilerGenerated]
-	[AccessedThroughProperty("PanHint")]
-	private MyHint _PanHint;
 
 	[CompilerGenerated]
 	[AccessedThroughProperty("PanCustom")]
@@ -66,11 +63,6 @@ public partial class PageLaunchRight : MyPageRight, IRefreshable, IDispatcherUnh
 	}
 
 
-	private void Hook_PanHint(MyHint value)
-	{
-		_PanHint = value;
-		
-	}
 
 
 	private void Hook_PanCustom(StackPanel value)
@@ -114,7 +106,6 @@ public partial class PageLaunchRight : MyPageRight, IRefreshable, IDispatcherUnh
 		InitializeComponent();
 			Hook_PanBack(PanBack);
 			Hook_PanMain(PanMain);
-			Hook_PanHint(PanHint);
 			Hook_PanCustom(PanCustom);
 			Hook_PanLog(PanLog);
 			Hook_LabLog(LabLog);
@@ -126,7 +117,6 @@ public partial class PageLaunchRight : MyPageRight, IRefreshable, IDispatcherUnh
 		//IL_002d: Invalid comparison between Unknown and I4
 		PanBack.ScrollToHome();
 		PanLog.Visibility = ModBase.ToVisibility(ModBase.ModeDebug);
-		PanHint.Visibility = ModBase.ToVisibility((int)ModSecret.CurrentRank < 23 && !Settings.Get<bool>("HintSnapshot"));
 	}
 
 	private void Refresh()
@@ -230,7 +220,7 @@ public partial class PageLaunchRight : MyPageRight, IRefreshable, IDispatcherUnh
 				text = "https://ddf.pcl-community.top/Custom.xaml";
 				break;
 			case 13:
-				Logger.Info("主页预设：PCL 更新摘要", (LogBehavior)0, "E:\\Projects\\PCL\\本体代码\\Plain Craft Launcher 2\\Pages\\PageLaunch\\PageLaunchRight.xaml.vb");
+				Logger.Info("主页预设：Minecraft 更新摘要", (LogBehavior)0, "E:\\Projects\\PCL\\本体代码\\Plain Craft Launcher 2\\Pages\\PageLaunch\\PageLaunchRight.xaml.vb");
 				text = "https://raw.gitcode.com/ENC_Euphony/PCL-AI-Summary-HomePage/raw/master/Custom.xaml";
 				break;
 			case 14:

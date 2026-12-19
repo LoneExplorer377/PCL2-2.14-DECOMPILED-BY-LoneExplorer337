@@ -575,9 +575,9 @@ public static class ModBase
 
 	public const int VersionCode = 412;
 
-	public const string VersionDisplay = "快照版 2.14.0.0";
+	public const string VersionDisplay = VersionBaseName;
 
-	public const string BuildTypeDisplay = "快照版";
+	public const string BuildTypeDisplay = "正式版";
 
 	public const BuildTypes BuildType = BuildTypes.Snapshot;
 

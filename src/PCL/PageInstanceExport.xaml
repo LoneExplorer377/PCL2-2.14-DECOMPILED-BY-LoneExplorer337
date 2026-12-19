@@ -185,7 +185,7 @@
             </local:MyCheckBox>
             <local:MyCheckBox x:Name="CheckOptionsPcl">
               <FrameworkElement.Tag>
-                <local:ExportOption Title="PCL 启动器程序" Description="打包正式版 PCL，以便没有启动器的玩家安装整合包" DefaultChecked="True" />
+                <local:ExportOption Title="PCL 启动器程序" Description="随整合包打包当前使用的 PCL，以便没有启动器的玩家使用整合包" DefaultChecked="True" />
               </FrameworkElement.Tag>
               <!--Unknown connection ID: 21-->
             </local:MyCheckBox>

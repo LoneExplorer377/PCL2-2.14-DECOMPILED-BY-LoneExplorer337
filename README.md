@@ -15,11 +15,11 @@ dotnet build -c Release
 | 项目 | 值 |
 | --- | --- |
 | 目标框架 | .NET Framework 4.8（`net48`，WPF + WinForms，`LangVersion 14.0`） |
-| 构建环境 | Windows + .NET SDK（实测 11.0.100-rc.1）；NuGet 需要能拉到 `Microsoft.NETFramework.ReferenceAssemblies 1.0.3`（本机未装 4.8 引用程序集时靠它） |
+| 构建环境 | Windows + .NET SDK 11.0.101（提供 C# 14 编译器）；NuGet 需要能拉到 `Microsoft.NETFramework.ReferenceAssemblies 1.0.3`（本机未装 4.8 引用程序集时靠它） |
 | 依赖 | `src/libs/` 内 18 个 DLL（上游程序内嵌的第三方库，已随仓库提供，无需另下） |
-| 实测结果 | **0 个错误 / 256 个警告 / 44 秒**（单文件配置） |
-| 产物 | `src/bin/Release/net48/Plain Craft Launcher 2.exe`（5,974,528 字节，**单文件**：13 个依赖库已内嵌为资源，运行时由 `AppDomain.AssemblyResolve` 从 `PCL.Resources` 直接加载）；输出目录只剩 exe + `.exe.config` + `.pdb` |
-| 运行 | 单文件实测：启动 ALIVE、日志 68 行、**0 条 E 级错误、0 条「无法加载文件或程序集」** |
+| 最终实测结果 | **0 个错误 / 252 个警告 / 25.41 秒**（2026-12-19 使用 `dotnet build -c Release --no-incremental` 完整重编） |
+| 产物 | `src/bin/Release/net48/Plain Craft Launcher 2.exe`（**5,942,784 字节**，**单文件**：13 个依赖库已内嵌为资源，运行时由 `AppDomain.AssemblyResolve` 从 `PCL.Resources` 直接加载）；SHA-256 `B8B90EDD31337E9BA2E897A8CDEFD8EFFD0EB57730F19F9541A3DDA7ECD6FB46`。最终 Release 的 `.exe.config`、`.pdb` 也随本次提交附带，均可由上面的 `dotnet build -c Release` 重新生成。 |
+| 运行 | 在清空用户级 PCL 设置的隔离目录、独立临时目录中实际启动最终 exe：正常启动页可见，无协议/快照欢迎弹窗或蓝色提示条，也无启动器更新/公告相关请求或提示。 |
 
 ## 相对原始反编译输出做了什么
 
@@ -50,7 +50,12 @@ dotnet build -c Release
 - **删除赞助界面**：`关于` 页的「赞助者」卡片（40 余 KB 的内联名单 + 生成/输入土豆码按钮）、系统设置的识别码/土豆码按钮、个性化页的赞助提示面板与主题解锁覆盖层；`关于` 与 `特别鸣谢` 两张卡片保留原样。
 - **删除主题的悬浮描述**（8 条 ToolTip）。
 
-其余逻辑（含更新检查、公告、遥测开关等）保持原版行为未动。
+以上为仓库原有改动。2026-12-19 另完成了以下定制：
+
+- **首次启动界面**：移除首次“协议授权”协商弹窗和“快照版使用说明”欢迎弹窗；移除启动页蓝色快照版提示条；关于页、版本日志及更新相关历史文案不再显示启动器“快照版”标识，日志与关于页显示 `2.14.0.0`（`ModBase.VersionDisplay`）。
+- **“更多”页面**：删除“反馈”和“新功能投票”两个选项，以及对应隐藏设置、事件和弹窗入口；错误报告改为普通提示/日志诊断，保留崩溃与环境诊断本身。
+- **“设置 → 其他 → 启动器”**：删除“启动器更新”“启动器公告”“检查更新”控件，以及关于页检查更新按钮、`--update` 入口和相关错误建议。移除自动更新、公告拉取、更新下载/替换/重启与公告动作；旧更新/公告设置键被忽略，不再触发更新。保留 `ServerConfig.json` 读取仅用于联机的 EasyTier 配置，不再请求 `notice.cfg` / `notice.json`。
+- **文字与兼容**：导出整合包时“PCL 启动器程序”直接打包当前正在运行的定制 exe，不再从服务器下载新版启动器；相关错误提示不再把用户引向检查更新或下载新版 PCL。Minecraft 的“正式版更新提示”“测试版更新提示”、快照版本识别/下载/启动逻辑保留；“更新”一词在 Minecraft 和 Mod 语境下仍可能出现。遥测开关未改。
 
 ## 与其它仓库的关系
 
@@ -64,7 +69,8 @@ dotnet build -c Release
 
 - 源码来自反编译，变量名/控制流与原作者实际代码不完全一致（ILSpy 输出，非官方源码）。
 - 编译期仍以 `src/libs/` 里 18 个 DLL 作为引用，但 csproj 中 13 个引用均已设 `<Private>false</Private>`，输出目录不再复制它们（单文件运行）。`.exe.config` 可选，只放 .NET 4.8 声明与 Newtonsoft 绑定重定向。
-- 未包含原始 exe、图标以外的二进制资源与上游作者的构建脚本。
+- 不含上游原始可执行文件与作者的构建脚本；仓库附带的 Release exe/config/pdb 是由本仓库源码编译的定制版本。
+- 定制后的程序仍报告内部版本号 2.14.0.0 / VersionCode 412，内部 `BuildType` 枚举保留 `Snapshot`，但用户界面与日志以“正式版 / 2.14.0.0”展示，且已无启动器更新链路。
 
 ## 免责声明
 

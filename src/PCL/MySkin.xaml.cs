@@ -79,7 +79,10 @@ public partial class MySkin : Grid, IComponentConnector
 					{ "Zombie Horse", "僵尸马披风" },
 					{ "Builder", "建造者披风" },
 					{ "Crafter", "工匠披风" },
-					{ "Aurora", "极光披风" }
+					{ "Aurora", "极光披风" },
+					{ "Hero", "英雄披风" },
+					{ "Twisted", "扭曲披风" },
+					{ "Snow Golem", "雪傀儡披风" }
 				};
 				List<IMyRadio> list = new List<IMyRadio>
 				{

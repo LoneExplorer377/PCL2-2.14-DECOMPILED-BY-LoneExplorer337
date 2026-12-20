@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
@@ -224,6 +224,8 @@ public class ResourceSearcher
 
 		public List<ResourceProject> Results;
 
+		public Dictionary<string, ModLoaders> ProjectModLoaders;
+
 		public string ErrorMessage;
 
 		public SearchResult()
@@ -233,6 +235,7 @@ public class ResourceSearcher
 			ModrinthOffset = 0;
 			ModrinthTotal = -1;
 			Results = new List<ResourceProject>();
+			ProjectModLoaders = new Dictionary<string, ModLoaders>();
 			ErrorMessage = null;
 		}
 	}
@@ -480,6 +483,7 @@ public class ResourceSearcher
 		while (true)
 		{
 			List<ResourceProject> list5 = new List<ResourceProject>();
+			int iterationModrinthOffset = storage.ModrinthOffset;
 			List<Thread> list6 = new List<Thread>();
 			concurrentBag = new ConcurrentBag<(Exception, ResourcePlatforms)>();
 			flag2 = (int)input.ModLoaders == 1 && McVersion.VersionToDrop(input.GameVersion) < 140;
@@ -626,7 +630,6 @@ public class ResourceSearcher
 								concurrentBag2.Add(p);
 							});
 							Logger.Info($"从 Modrinth 直接获取到了 {list9.Count} 个工程", (LogBehavior)0, "E:\\Projects\\PCL\\本体代码\\Plain Craft Launcher 2\\Modules\\Resource\\ResourceSearcher.vb");
-							list.Clear();
 						}
 						catch (Exception ex)
 						{
@@ -650,15 +653,80 @@ public class ResourceSearcher
 						return;
 					}
 				}
+				// #9426: 检查 Modrinth 项目在指定游戏版本下实际发布的加载器，而不只相信跨版本的汇总标签
+				if (!string.IsNullOrEmpty(input.GameVersion) && ((int)input.Type == 1 || (int)input.Type == 2))
+				{
+					try
+					{
+						List<string> projectIds = (from p in concurrentBag2 where (int)p.Platform == 2 select p.Id).Distinct().ToList();
+						List<JToken> versionTokens = new List<JToken>();
+						for (int offset = 0; offset < projectIds.Count; offset += 100)
+						{
+							JArray idArray = new JArray(projectIds.Skip(offset).Take(100).Select(p => (object)p).ToArray());
+							JArray gameVersionArray = new JArray(new object[1] { input.GameVersion });
+							string versionUrl = "https://api.modrinth.com/v2/versions?include_changelog=false&project_ids=" + StringUtils.UrlEscape(idArray.ToString(Newtonsoft.Json.Formatting.None)) + "&game_versions=" + StringUtils.UrlEscape(gameVersionArray.ToString(Newtonsoft.Json.Formatting.None));
+							versionTokens.AddRange((IEnumerable<JToken>)ModDownload.DlModRequest(versionUrl));
+							Task.Progress = Math.Min(0.95, Task.Progress + 0.1);
+						}
+						ILookup<string, JToken> versionsByProject = versionTokens.ToLookup(v => v[(object)"project_id"].ToString());
+						List<ResourceProject> filteredResults = new List<ResourceProject>();
+						foreach (ResourceProject project in concurrentBag2)
+						{
+							if ((int)project.Platform != 2)
+							{
+								filteredResults.Add(project);
+								continue;
+							}
+							IEnumerable<JToken> projectVersions = versionsByProject[project.Id];
+							if (!projectVersions.Any())
+							{
+								continue;
+							}
+							List<string> availableLoaders = projectVersions.SelectMany(v => (IEnumerable<JToken>)v[(object)"loaders"]).Select(l => l.ToString()).ToList();
+							ModLoaders filteredLoaders = (ModLoaders)0;
+							foreach (ModLoaders allFlag in EnumUtils.GetAllFlags<ModLoaders>())
+							{
+								if (availableLoaders.Contains(StringExtensions.Lower(((Enum)allFlag).ToString())))
+								{
+									filteredLoaders |= allFlag;
+								}
+							}
+							storage.ProjectModLoaders[project.Id] = filteredLoaders;
+							if ((int)input.ModLoaders == 0 || flag2 || (filteredLoaders & input.ModLoaders) != (ModLoaders)0)
+							{
+								filteredResults.Add(project);
+							}
+						}
+						concurrentBag2 = new ConcurrentBag<ResourceProject>(filteredResults);
+					}
+					catch (Exception versionFilterException)
+					{
+						ProjectData.SetProjectError(versionFilterException);
+						Logger.Warn(versionFilterException, "Modrinth 版本筛选失败", (LogBehavior)1, "ResourceSearcher.cs");
+						storage.ModrinthOffset = iterationModrinthOffset;
+						storage.ModrinthTotal = -1;
+						concurrentBag2 = new ConcurrentBag<ResourceProject>(from p in concurrentBag2 where (int)p.Platform != 2 select p);
+						concurrentBag.Add((versionFilterException, (ResourcePlatforms)2));
+						ProjectData.ClearProjectError();
+					}
+				}
+				if (!concurrentBag.Any(e => e.Source == (ResourcePlatforms)2))
+				{
+					list.Clear();
+				}
+				if (Task.IsCanceled)
+				{
+					return;
+				}
 				list5 = new List<ResourceProject>(concurrentBag2);
 				if (flag2)
 				{
-					EnumerableExtensions.KeepIf<ResourceProject>((ICollection<ResourceProject>)list5, (Func<ResourceProject, bool>)([SpecialName] (ResourceProject p) =>
+					list5 = list5.Where(p =>
 					{
-						//IL_0001: Unknown result type (might be due to invalid IL or missing references)
-						//IL_0009: Unknown result type (might be due to invalid IL or missing references)
-						return (int)p.ModLoaders == 0 || EnumUtils.HasFlagF<ModLoaders>(p.ModLoaders, (ModLoaders)1);
-					}));
+						ModLoaders availableLoaders = p.ModLoaders;
+						storage.ProjectModLoaders.TryGetValue(p.Id, out availableLoaders);
+						return (int)availableLoaders == 0 || EnumUtils.HasFlagF<ModLoaders>(availableLoaders, (ModLoaders)1);
+					}).ToList();
 				}
 				storage.ErrorMessage = null;
 				if (!list5.Any())
@@ -666,6 +734,14 @@ public class ResourceSearcher
 					if (concurrentBag.Any())
 					{
 						throw concurrentBag.First().Ex;
+					}
+					if (input.CanContinue)
+					{
+						if (Task.IsCanceled)
+						{
+							return;
+						}
+						continue;
 					}
 					if (flag && (int)input.Type != 1 && (int)input.Type != 16)
 					{
@@ -690,7 +766,7 @@ public class ResourceSearcher
 						return (int)e.Source == 1;
 					}))
 					{
-						storage.ErrorMessage = string.Format("无法连接到 CurseForge，所以目前仅显示了来自 Modrinth 的内容，搜索结果可能不全。{0}请稍后再试，或使用 VPN 改善网络环境。", "\r\n");
+						storage.ErrorMessage = string.Format("无法连接到 CurseForge，所以目前仅显示了来自 Modrinth 的内容，搜索结果可能不全。{0}" + (Environment.OSVersion.Version.Major < 10 ? "CurseForge 官方已终止对老版本 Windows 的支持，需要升级 Windows 才能恢复。" : "请稍后再试，或使用 VPN 改善网络环境。"), "\r\n");
 					}
 					else
 					{

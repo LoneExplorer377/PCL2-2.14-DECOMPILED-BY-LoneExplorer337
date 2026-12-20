@@ -1029,11 +1029,11 @@ public partial class FormMain : Window, IComponentConnector
 		ModMain.FrmLaunchLeft = new PageLaunchLeft();
 		ModMain.FrmLaunchRight = new PageLaunchRight();
 		int num = Settings.Get<int>("SystemLastVersionReg");
-		if (num < 412)
+		if (num < ModBase.VersionCode)
 		{
 			UpgradeSub(num);
 		}
-		else if (num > 412)
+		else if (num > ModBase.VersionCode)
 		{
 			DowngradeSub(num);
 		}
@@ -1286,13 +1286,13 @@ public partial class FormMain : Window, IComponentConnector
 
 	private void UpgradeSub(int LastVersionCode)
 	{
-		Logger.Info($"版本号从 {LastVersionCode} 升高到 {412}", (LogBehavior)0, "E:\\Projects\\PCL\\本体代码\\Plain Craft Launcher 2\\FormMain.xaml.vb");
-		Settings.Set("SystemLastVersionReg", 412);
+		Logger.Info($"版本号从 {LastVersionCode} 升高到 {ModBase.VersionCode}", (LogBehavior)0, "E:\\Projects\\PCL\\本体代码\\Plain Craft Launcher 2\\FormMain.xaml.vb");
+		Settings.Set("SystemLastVersionReg", ModBase.VersionCode);
 		int num = Settings.Get<int>("SystemHighestAlphaVersionReg");
-		if (num < 412)
+		if (num < ModBase.VersionCode)
 		{
-			Settings.Set("SystemHighestAlphaVersionReg", 412);
-			Logger.Info($"最高版本号从 {num} 升高到 {412}", (LogBehavior)0, "E:\\Projects\\PCL\\本体代码\\Plain Craft Launcher 2\\FormMain.xaml.vb");
+			Settings.Set("SystemHighestAlphaVersionReg", ModBase.VersionCode);
+			Logger.Info($"最高版本号从 {num} 升高到 {ModBase.VersionCode}", (LogBehavior)0, "E:\\Projects\\PCL\\本体代码\\Plain Craft Launcher 2\\FormMain.xaml.vb");
 		}
 		if (Settings.Get<int>("LaunchArgumentWindowType") == 5)
 		{
@@ -1360,8 +1360,8 @@ public partial class FormMain : Window, IComponentConnector
 
 	private void DowngradeSub(int LastVersionCode)
 	{
-		Logger.Info($"版本号从 {LastVersionCode} 降低到 {412}", (LogBehavior)0, "E:\\Projects\\PCL\\本体代码\\Plain Craft Launcher 2\\FormMain.xaml.vb");
-		Settings.Set("SystemLastVersionReg", 412);
+		Logger.Info($"版本号从 {LastVersionCode} 降低到 {ModBase.VersionCode}", (LogBehavior)0, "E:\\Projects\\PCL\\本体代码\\Plain Craft Launcher 2\\FormMain.xaml.vb");
+		Settings.Set("SystemLastVersionReg", ModBase.VersionCode);
 	}
 
 	private void FormMain_Closing(object sender, CancelEventArgs e)

@@ -688,6 +688,7 @@ public partial class PageSelectLeft : MyPageLeft, IRefreshable, IComponentConnec
 
 	public static void RefreshCurrent(string Folder)
 	{
+		ModMain.Hint("正在刷新……", ModMain.HintType.Blue, Log: false);
 		ModBase.WriteIni(Folder + "PCL.ini", "InstanceCache", "");
 		if (PathUtils.IsSame(Folder, ModMinecraft.McFolderSelected))
 		{

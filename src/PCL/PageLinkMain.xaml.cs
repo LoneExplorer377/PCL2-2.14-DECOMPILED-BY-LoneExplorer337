@@ -1125,7 +1125,7 @@ public partial class PageLinkMain : MyPageRight, IComponentConnector
 		{
 			throw new Exception("$" + text);
 		}
-		if (((JObject)ModSecret.ServerConfig["Link"]).ContainsKey("MinVersionCode") && 412 < ModSecret.ServerConfig["Link"][(object)"MinVersionCode"].ToObject<int>())
+		if (((JObject)ModSecret.ServerConfig["Link"]).ContainsKey("MinVersionCode") && ModBase.VersionCode < ModSecret.ServerConfig["Link"][(object)"MinVersionCode"].ToObject<int>())
 		{
 			throw new Exception("$当前 PCL 版本不支持此联机功能。");
 		}

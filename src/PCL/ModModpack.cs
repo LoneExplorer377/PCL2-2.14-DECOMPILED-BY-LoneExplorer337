@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -444,7 +444,7 @@ public sealed class ModModpack
 						}
 						if (item3 != null)
 						{
-							JToken val3 = item3[(object)"FileName"];
+							JToken val3 = item3[(object)"fileName"];
 							if (val3 != null && StringExtensions.EndsWithF(val3.ToString(), ".jar", true))
 							{
 								goto IL_0136;

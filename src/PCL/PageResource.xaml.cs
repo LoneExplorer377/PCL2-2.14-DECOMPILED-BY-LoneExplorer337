@@ -1,6 +1,7 @@
 using System;
 using System.CodeDom.Compiler;
 using System.Collections;
+using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
 using System.Runtime.CompilerServices;
@@ -10,6 +11,7 @@ using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Markup;
 using MeloongCore;
+using MeloongCore.Extensions;
 using Microsoft.VisualBasic.CompilerServices;
 using PCLCS;
 
@@ -616,7 +618,7 @@ public partial class PageResource : MyScrollViewer, IComponentConnector
 				int num = Math.Min(Page * 40, Storage.Results.Count - 1);
 				foreach (ResourceProject item in Storage.Results.GetRange(num, Math.Min(Storage.Results.Count - num, 40)))
 				{
-					PanProjects.Children.Add(item.ToResourceItem(Loader.Input.GameVersion == null, unchecked((int)Loader.Input.ModLoaders == 0 && ((int)PageType == 1 || (int)PageType == 2))));
+					PanProjects.Children.Add(item.ToResourceItem(Loader.Input.GameVersion == null, unchecked((int)Loader.Input.ModLoaders == 0 && ((int)PageType == 1 || (int)PageType == 2)), EnumerableExtensions.GetOrDefault<string, ModLoaders>((IDictionary<string, ModLoaders>)Storage.ProjectModLoaders, item.Id, item.ModLoaders)));
 				}
 				CardPages.Visibility = ((Storage.Results.Count <= 40 && Storage.CurseForgeOffset >= Storage.CurseForgeTotal && Storage.ModrinthOffset >= Storage.ModrinthTotal) ? Visibility.Collapsed : Visibility.Visible);
 				LabPage.Text = Conversions.ToString(Page + 1);

@@ -64,7 +64,7 @@ public partial class PageOtherAbout : MyPageRight, IComponentConnector
 		if (!IsLoaded)
 		{
 			IsLoaded = true;
-			ItemAboutPcl.Info = ItemAboutPcl.Info.Replace("%VERSION%", ModBase.VersionDisplay).Replace("%VERSIONCODE%", Conversions.ToString(412)).Replace("%BRANCH%", Conversions.ToString(0));
+			ItemAboutPcl.Info = ItemAboutPcl.Info.Replace("%VERSION%", ModBase.VersionDisplay).Replace("%VERSIONCODE%", Conversions.ToString(ModBase.VersionCode)).Replace("%BRANCH%", Conversions.ToString((int)ModBase.BuildType));
 		}
 	}
 

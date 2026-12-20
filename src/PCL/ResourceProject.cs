@@ -845,7 +845,7 @@ public class ResourceProject
 		return val;
 	}
 
-	public MyVirtualizingElement<MyResourceItem> ToResourceItem(bool ShowMcVersionDesc, bool ShowLoaderDesc)
+	public MyVirtualizingElement<MyResourceItem> ToResourceItem(bool ShowMcVersionDesc, bool ShowLoaderDesc, ModLoaders? ProjectModLoaders = null)
 	{
 		//IL_01ea: Unknown result type (might be due to invalid IL or missing references)
 		//IL_021f: Unknown result type (might be due to invalid IL or missing references)
@@ -929,7 +929,7 @@ public class ResourceProject
 				}
 				text = EnumerableExtensions.Join((IEnumerable)list, ", ");
 			}
-			List<ModLoaders> list2 = EnumerableExtensions.Flags<ModLoaders>(ModLoaders).ToList();
+			List<ModLoaders> list2 = EnumerableExtensions.Flags<ModLoaders>(ProjectModLoaders ?? ModLoaders).ToList();
 			string text4;
 			string text5;
 			switch (list2.Count)

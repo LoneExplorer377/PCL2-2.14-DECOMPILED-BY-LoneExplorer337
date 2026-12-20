@@ -375,6 +375,7 @@ public partial class PageInstanceLeft : MyPageLeft, IRefreshable, IComponentConn
 		case FormMain.PageSubType.DownloadResourcePack:
 			ModMain.FrmInstanceExport?.RefreshAll();
 			ItemExport.Checked = true;
+			ModMain.Hint("正在刷新……", ModMain.HintType.Blue, Log: false);
 			break;
 		case FormMain.PageSubType.DownloadMod:
 			ModMain.FrmDownloadModify?.PageLoaderRestart();

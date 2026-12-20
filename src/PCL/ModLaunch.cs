@@ -178,7 +178,14 @@ public sealed class ModLaunch
 	{
 		ReloadTimeout = 1,
 		ProgressWeight = 15.0,
-		Block = false
+		Block = false,
+		OnStateChanged = [SpecialName] (ModLoader.LoaderBase loader) =>
+		{
+			if (loader.State == ModBase.LoadState.Finished)
+			{
+				ModMain.FrmLaunchRight.RefreshReplaceArguments();
+			}
+		}
 	};
 
 	public static ModLoader.LoaderTask<McLoginMs, McLoginResult> McLoginMsLoader = new ModLoader.LoaderTask<McLoginMs, McLoginResult>("Loader Login Ms", McLoginMsStart)
@@ -2055,7 +2062,7 @@ public sealed class ModLaunch
 		yield return (Key: "${libraries_directory}", Value: PathUtils.ToShortPath(ModMinecraft.McFolderSelected + "libraries"));
 		yield return (Key: "${pure_directory}", Value: PathUtils.RemoveSlashSuffix(ModBase.PathPure.Value));
 		yield return (Key: "${launcher_name}", Value: "PCL");
-		yield return (Key: "${launcher_version}", Value: Conversions.ToString(412));
+		yield return (Key: "${launcher_version}", Value: Conversions.ToString(ModBase.VersionCode));
 		yield return (Key: "${version_name}", Value: ModMinecraft.McInstanceSelected.Name);
 		checked
 		{

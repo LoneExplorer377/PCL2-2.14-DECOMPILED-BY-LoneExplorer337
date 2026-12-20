@@ -119,6 +119,18 @@ public partial class PageLaunchRight : MyPageRight, IRefreshable, IDispatcherUnh
 		PanLog.Visibility = ModBase.ToVisibility(ModBase.ModeDebug);
 	}
 
+	/// <summary>
+	/// 刷新主页的版本、玩家名等上下文替换标记；仅在主页可见时重载内容。
+	/// </summary>
+	public void RefreshReplaceArguments()
+	{
+		LoadedContentHash = null;
+		if (ModMain.FrmMain.PageCurrent.Page == FormMain.PageType.Launch)
+		{
+			Refresh();
+		}
+	}
+
 	private void Refresh()
 	{
 		ModBase.RunInThread([SpecialName] () =>
@@ -213,7 +225,7 @@ public partial class PageLaunchRight : MyPageRight, IRefreshable, IDispatcherUnh
 				break;
 			case 11:
 				Logger.Info("主页预设：杂志主页", (LogBehavior)0, "E:\\Projects\\PCL\\本体代码\\Plain Craft Launcher 2\\Pages\\PageLaunch\\PageLaunchRight.xaml.vb");
-				text = "https://gh-proxy.com/https://github.com/Neclyon/Magazine-Homepage-PCL/raw/main/output/Custom.xaml";
+				text = "https://magazine.neclyon.dev";
 				break;
 			case 12:
 				Logger.Info("主页预设：PCL GitHub 仪表盘", (LogBehavior)0, "E:\\Projects\\PCL\\本体代码\\Plain Craft Launcher 2\\Pages\\PageLaunch\\PageLaunchRight.xaml.vb");
@@ -249,7 +261,7 @@ public partial class PageLaunchRight : MyPageRight, IRefreshable, IDispatcherUnh
 				break;
 			case 20:
 				Logger.Info("主页预设：模组推荐", (LogBehavior)0, "E:\\Projects\\PCL\\本体代码\\Plain Craft Launcher 2\\Pages\\PageLaunch\\PageLaunchRight.xaml.vb");
-				text = "https://g-fish.dpdns.org/download/ModPage.xaml";
+				text = "https://pcl.xn--9iq209asnop94b.top/download/ModPage.xaml";
 				break;
 			case 21:
 				Logger.Info("主页预设：每日游戏推荐", (LogBehavior)0, "E:\\Projects\\PCL\\本体代码\\Plain Craft Launcher 2\\Pages\\PageLaunch\\PageLaunchRight.xaml.vb");
@@ -265,7 +277,7 @@ public partial class PageLaunchRight : MyPageRight, IRefreshable, IDispatcherUnh
 				break;
 			case 24:
 				Logger.Info("主页预设：新一代狗屁王大杂烩主页", (LogBehavior)0, "E:\\Projects\\PCL\\本体代码\\Plain Craft Launcher 2\\Pages\\PageLaunch\\PageLaunchRight.xaml.vb");
-				text = "https://end.g-fish.dpdns.org/Custom.xaml";
+				text = "https://end.g-fish.dpdns.org/{date}";
 				break;
 			}
 			break;

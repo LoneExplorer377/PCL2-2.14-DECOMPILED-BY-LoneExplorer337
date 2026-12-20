@@ -138,7 +138,7 @@ public class CustomEvent : DependencyObject
 						{
 							PageOtherHelp.EnterHelpPage(text3);
 						}
-						else if (EventSafetyConfirm("即将执行：" + text3 + ((array.Length >= 2) ? (" " + text2) : "")))
+						else if (SafetyConfirm("即将执行：" + text3 + ((array.Length >= 2) ? (" " + text2) : "")))
 						{
 							ModBase.StartProcess(new ProcessStartInfo
 							{
@@ -280,7 +280,7 @@ public class CustomEvent : DependencyObject
 				}
 				else
 				{
-					if (!EventSafetyConfirm("即将从该网址下载文件：\r\n" + text))
+					if (!SafetyConfirm("即将从该网址下载文件：\r\n" + text))
 					{
 						break;
 					}
@@ -352,7 +352,7 @@ public class CustomEvent : DependencyObject
 					{
 						PageLinkMain.Join();
 					}
-					else if (EventSafetyConfirm("即将加入第三方联机房间。"))
+					else if (SafetyConfirm("即将加入第三方联机房间。"))
 					{
 						PageLinkMain.Join(Arg);
 					}
@@ -448,13 +448,13 @@ public class CustomEvent : DependencyObject
 		return new string[2] { text3, text2 };
 	}
 
-	private static bool EventSafetyConfirm(string Message)
+	public static bool SafetyConfirm(string Message)
 	{
 		if (Settings.Get<bool>("HintCustomCommand"))
 		{
 			return true;
 		}
-		switch (ModMain.MyMsgBox(Message + "\r\n请在确认没有安全隐患后再继续。", "执行确认", "继续", "继续且今后不再要求确认", "取消"))
+		switch (ModMain.MyMsgBox(Message + "\r\n请确认该操作没有安全隐患。", "执行确认", "继续", "继续且今后不再要求确认", "取消"))
 		{
 		case 1:
 			return true;

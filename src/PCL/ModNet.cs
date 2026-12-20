@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
@@ -858,9 +858,19 @@ public sealed class ModNet
 								System.Threading.Thread.Sleep(ModBase.RandomInteger(50, 3000));
 							}
 							byte[] buffer = new byte[16385];
-							num2 = ModBase.GetResultWithTimeout(stream2.ReadAsync(buffer, 0, 16384, cancellationTokenSource.Token), cancellationTokenSource, num);
-							while ((IsUnknownSize || Th.DownloadUndone > 0) && num2 > 0 && !ModBase.IsProgramEnding && State < NetState.Merging && (!Th.Source.IsFailed || Th.Source.SingleThread == Th))
+							while ((IsUnknownSize || Th.DownloadUndone > 0) && !ModBase.IsProgramEnding && State < NetState.Merging && (!Th.Source.IsFailed || Th.Source.SingleThread == Th))
 							{
+								long remaining = (Check != null && Check.ActualSize >= 0) ? Check.ActualSize - Th.DownloadStart - Th.DownloadDone : long.MaxValue;
+								int readCount = (int)Math.Min(16383L, Math.Max(0L, remaining)) + 1;
+								num2 = ModBase.GetResultWithTimeout(stream2.ReadAsync(buffer, 0, readCount, cancellationTokenSource.Token), cancellationTokenSource, num);
+								if (num2 > remaining)
+								{
+									throw new InvalidDataException($"将要下载的内容超过要求的大小：{Check.ActualSize}");
+								}
+								if (num2 == 0)
+								{
+									break;
+								}
 								while (NetTaskSpeedLimitHigh > 0 && NetTaskSpeedLimitLeft <= 0)
 								{
 									System.Threading.Thread.Sleep(16);
@@ -924,10 +934,13 @@ public sealed class ModNet
 								{
 									throw new TimeoutException("操作超时，无数据。");
 								}
-								num2 = ModBase.GetResultWithTimeout(stream2.ReadAsync(buffer, 0, 16384, cancellationTokenSource.Token), cancellationTokenSource, num);
 							}
 						}
 					}
+							if (num2 == 0 && Check != null && Check.ActualSize > Th.DownloadStart + Th.DownloadDone)
+							{
+								throw new InvalidDataException($"下载不完整：应下载 {Check.ActualSize - Th.DownloadStart} 字节，实际下载 {Th.DownloadDone} 字节。");
+							}
 					goto IL_0a31;
 					IL_0a31:
 					if (State == NetState.Canceled || (Th.Source.IsFailed && Th.Source.SingleThread != Th) || (Th.DownloadUndone > 0 && !IsUnknownSize))
@@ -1009,7 +1022,7 @@ public sealed class ModNet
 			}
 			Th.State = NetState.Canceled;
 			Th.Source.Ex = ex;
-			bool flag = ex is RangeNotSupportedException || ex.Message.Contains("(416)");
+			bool flag = ex is RangeNotSupportedException || ex is InvalidDataException || ex.Message.Contains("(416)");
 			if (IsMergeFailure || flag || ex.Message.Contains("(502)") || ex.Message.Contains("(404)") || ex.Message.Contains("未能解析") || ex.Message.Contains("无返回数据") || ex.Message.Contains("空间不足") || ((ex.Message.Contains("(403)") || ex.Message.Contains("(429)")) && !Th.Source.Url.Contains("bmclapi")) || (Th.Source.FailCount >= MathUtils.Clamp<int>(NetTaskThreadLimit, 5, 30) && DownloadDone < 1) || Th.Source.FailCount > checked(NetTaskThreadLimit + 2))
 			{
 				bool flag2 = false;

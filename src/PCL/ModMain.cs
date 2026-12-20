@@ -968,12 +968,12 @@ public static class ModMain
 
 	public static void HelpTryExtract()
 	{
-		if (Settings.Get<int>("SystemHelpVersion") != 412 || !FileUtils.Exists(ModBase.PathTemp + "Help\\启动器\\备份设置.xaml"))
+		if (Settings.Get<int>("SystemHelpVersion") != ModBase.VersionCode || !FileUtils.Exists(ModBase.PathTemp + "Help\\启动器\\备份设置.xaml"))
 		{
 			DirectoryUtils.Delete(ModBase.PathTemp + "Help", false);
 			ModBase.ExtractResources(ModBase.PathTemp + "Cache\\Help.zip", "Help");
 			FileUtils.ExtractToDirectory(ModBase.PathTemp + "Cache\\Help.zip", ModBase.PathTemp + "Help", default(CancellationToken), (ProgressProvider)null);
-			Settings.Set("SystemHelpVersion", 412);
+			Settings.Set("SystemHelpVersion", ModBase.VersionCode);
 			Logger.Info(string.Format("已解压内置帮助文件，目前状态：{0}", FileUtils.Exists(ModBase.PathTemp + "Help\\启动器\\备份设置.xaml")), (LogBehavior)0, "E:\\Projects\\PCL\\本体代码\\Plain Craft Launcher 2\\Modules\\ModMain.vb");
 		}
 	}
@@ -1266,131 +1266,98 @@ public static class ModMain
 		{
 			return Text;
 		}
-		if (_0024STATIC_0024ArgumentReplace_002403EE151280F92EE2_0024Replacer_0024Init == null)
+		// 每次调用使用自己的转义回调，避免静态缓存保留上一次调用的回调。
+		Func<string, string> replacer = [SpecialName] (string s) =>
 		{
-			Interlocked.CompareExchange(ref _0024STATIC_0024ArgumentReplace_002403EE151280F92EE2_0024Replacer_0024Init, new StaticLocalInitFlag(), null);
-		}
-		bool lockTaken = false;
-		try
-		{
-			Monitor.Enter(_0024STATIC_0024ArgumentReplace_002403EE151280F92EE2_0024Replacer_0024Init, ref lockTaken);
-			if (_0024STATIC_0024ArgumentReplace_002403EE151280F92EE2_0024Replacer_0024Init.State == 0)
+			if (s == null) return "";
+			if (EscapeHandler == null) return s;
+			if (s.Contains(":\\"))
 			{
-				_0024STATIC_0024ArgumentReplace_002403EE151280F92EE2_0024Replacer_0024Init.State = 2;
-				_0024STATIC_0024ArgumentReplace_002403EE151280F92EE2_0024Replacer = [SpecialName] (string s) =>
-				{
-					if (s == null)
-					{
-						return "";
-					}
-					if (EscapeHandler == null)
-					{
-						return s;
-					}
-					if (s.Contains(":\\"))
-					{
-						bool num = StringExtensions.EndsWithF(s, "\\", false) || StringExtensions.EndsWithF(s, "/", false);
-						s = PathUtils.ToShortPath(s);
-						if (num)
-						{
-							s = PathUtils.AddSlashSuffix(s);
-						}
-					}
-					return EscapeHandler(s);
-				};
+				bool slash = StringExtensions.EndsWithF(s, "\\", false) || StringExtensions.EndsWithF(s, "/", false);
+				s = PathUtils.ToShortPath(s);
+				if (slash) s = PathUtils.AddSlashSuffix(s);
 			}
-			else if (_0024STATIC_0024ArgumentReplace_002403EE151280F92EE2_0024Replacer_0024Init.State == 2)
-			{
-				throw new IncompleteInitialization();
-			}
-		}
-		finally
-		{
-			_0024STATIC_0024ArgumentReplace_002403EE151280F92EE2_0024Replacer_0024Init.State = 1;
-			if (lockTaken)
-			{
-				Monitor.Exit(_0024STATIC_0024ArgumentReplace_002403EE151280F92EE2_0024Replacer_0024Init);
-			}
-		}
-		Text = Text.Replace("{pcl_version}", _0024STATIC_0024ArgumentReplace_002403EE151280F92EE2_0024Replacer("2.14.0.0"));
-		Text = Text.Replace("{pcl_version_code}", _0024STATIC_0024ArgumentReplace_002403EE151280F92EE2_0024Replacer(Conversions.ToString(412)));
-		Text = Text.Replace("{pcl_version_branch}", _0024STATIC_0024ArgumentReplace_002403EE151280F92EE2_0024Replacer(ModBase.BuildTypeDisplay));
-		Text = Text.Replace("{pcl_build_type}", _0024STATIC_0024ArgumentReplace_002403EE151280F92EE2_0024Replacer(ModBase.BuildTypeDisplay));
-		Text = Text.Replace("{pcl_branch}", _0024STATIC_0024ArgumentReplace_002403EE151280F92EE2_0024Replacer("Official"));
-		Text = Text.Replace("{identify}", _0024STATIC_0024ArgumentReplace_002403EE151280F92EE2_0024Replacer(ModBase.Identify));
-		Text = Text.Replace("{path}", _0024STATIC_0024ArgumentReplace_002403EE151280F92EE2_0024Replacer(Paths.Base));
-		Text = Text.Replace("{path_with_name}", _0024STATIC_0024ArgumentReplace_002403EE151280F92EE2_0024Replacer(ModBase.PathExe));
-		Text = Text.Replace("{path_temp}", _0024STATIC_0024ArgumentReplace_002403EE151280F92EE2_0024Replacer(ModBase.PathTemp));
-		Text = StringExtensions.Replace(Text, "{pcl_md5}", (Func<string>)([SpecialName] () => _0024STATIC_0024ArgumentReplace_002403EE151280F92EE2_0024Replacer(CryptographyUtils.ComputeFileHash(ModBase.PathExe, (MeloongCore.CryptographyUtils.HashMethod)0))));
-		Text = StringExtensions.Replace(Text, "{pcl_sha1}", (Func<string>)([SpecialName] () => _0024STATIC_0024ArgumentReplace_002403EE151280F92EE2_0024Replacer(CryptographyUtils.ComputeFileHash(ModBase.PathExe, (MeloongCore.CryptographyUtils.HashMethod)1))));
+			return EscapeHandler(s);
+		};
+		Text = Text.Replace("{pcl_version}", replacer(ModBase.VersionBaseName));
+		Text = Text.Replace("{pcl_version_code}", replacer(Conversions.ToString(ModBase.VersionCode)));
+		Text = Text.Replace("{pcl_version_branch}", replacer(ModBase.BuildTypeDisplay));
+		Text = Text.Replace("{pcl_build_type}", replacer(ModBase.BuildTypeDisplay));
+		Text = Text.Replace("{pcl_branch}", replacer("Official"));
+		Text = Text.Replace("{identify}", replacer(ModBase.Identify));
+		Text = Text.Replace("{path}", replacer(Paths.Base));
+		Text = Text.Replace("{path_with_name}", replacer(ModBase.PathExe));
+		Text = Text.Replace("{path_temp}", replacer(ModBase.PathTemp));
+		Text = StringExtensions.Replace(Text, "{pcl_md5}", (Func<string>)([SpecialName] () => replacer(CryptographyUtils.ComputeFileHash(ModBase.PathExe, (MeloongCore.CryptographyUtils.HashMethod)0))));
+		Text = StringExtensions.Replace(Text, "{pcl_sha1}", (Func<string>)([SpecialName] () => replacer(CryptographyUtils.ComputeFileHash(ModBase.PathExe, (MeloongCore.CryptographyUtils.HashMethod)1))));
 		if (ReplaceTime)
 		{
-			Text = Text.Replace("{date}", _0024STATIC_0024ArgumentReplace_002403EE151280F92EE2_0024Replacer(DateTime.Now.ToString("yyyy'/'M'/'d")));
-			Text = Text.Replace("{time}", _0024STATIC_0024ArgumentReplace_002403EE151280F92EE2_0024Replacer(DateTime.Now.ToString("HH':'mm':'ss")));
+			Text = Text.Replace("{date}", replacer(DateTime.Now.ToString("yyyy'/'M'/'d")));
+			Text = Text.Replace("{time}", replacer(DateTime.Now.ToString("HH':'mm':'ss")));
 		}
-		Text = Text.Replace("{java}", _0024STATIC_0024ArgumentReplace_002403EE151280F92EE2_0024Replacer(ModLaunch.McLaunchJavaSelected?.Folder));
-		Text = Text.Replace("{minecraft}", _0024STATIC_0024ArgumentReplace_002403EE151280F92EE2_0024Replacer(ModMinecraft.McFolderSelected));
+		Text = Text.Replace("{java}", replacer(ModLaunch.McLaunchJavaSelected?.Folder));
+		Text = Text.Replace("{minecraft}", replacer(ModMinecraft.McFolderSelected));
 		ModMinecraft.McInstance mcInstanceSelected = ModMinecraft.McInstanceSelected;
-		if ((object)mcInstanceSelected != null && mcInstanceSelected.IsLoaded)
+		if ((object)mcInstanceSelected != null)
 		{
-			Text = Text.Replace("{version_path}", _0024STATIC_0024ArgumentReplace_002403EE151280F92EE2_0024Replacer(ModMinecraft.McInstanceSelected.PathVersion));
-			Text = Text.Replace("{verpath}", _0024STATIC_0024ArgumentReplace_002403EE151280F92EE2_0024Replacer(ModMinecraft.McInstanceSelected.PathVersion));
-			Text = Text.Replace("{version_indie}", _0024STATIC_0024ArgumentReplace_002403EE151280F92EE2_0024Replacer(ModMinecraft.McInstanceSelected.PathIndie));
-			Text = Text.Replace("{verindie}", _0024STATIC_0024ArgumentReplace_002403EE151280F92EE2_0024Replacer(ModMinecraft.McInstanceSelected.PathIndie));
-			Text = Text.Replace("{name}", _0024STATIC_0024ArgumentReplace_002403EE151280F92EE2_0024Replacer(ModMinecraft.McInstanceSelected.Name));
-			Text = ((!new string[3] { "unknown", "old", "pending" }.Contains(StringExtensions.Lower(ModMinecraft.McInstanceSelected.Version.VanillaName))) ? Text.Replace("{version}", _0024STATIC_0024ArgumentReplace_002403EE151280F92EE2_0024Replacer(ModMinecraft.McInstanceSelected.Version.VanillaName)) : Text.Replace("{version}", _0024STATIC_0024ArgumentReplace_002403EE151280F92EE2_0024Replacer(ModMinecraft.McInstanceSelected.Name)));
-			Text = Text.Replace("{forge}", _0024STATIC_0024ArgumentReplace_002403EE151280F92EE2_0024Replacer(EnumUtils.HasFlagF<ModLoaders>(ModMinecraft.McInstanceSelected.Version.ModLoaders, (ModLoaders)1) ? ModMinecraft.McInstanceSelected.Version.ModLoaderVersions[(ModLoaders)1] : ""));
-			Text = Text.Replace("{fabric}", _0024STATIC_0024ArgumentReplace_002403EE151280F92EE2_0024Replacer(EnumUtils.HasFlagF<ModLoaders>(ModMinecraft.McInstanceSelected.Version.ModLoaders, (ModLoaders)4) ? ModMinecraft.McInstanceSelected.Version.ModLoaderVersions[(ModLoaders)4] : ""));
-			Text = Text.Replace("{neoforge}", _0024STATIC_0024ArgumentReplace_002403EE151280F92EE2_0024Replacer(EnumUtils.HasFlagF<ModLoaders>(ModMinecraft.McInstanceSelected.Version.ModLoaders, (ModLoaders)16) ? ModMinecraft.McInstanceSelected.Version.ModLoaderVersions[(ModLoaders)16] : ""));
-			Text = Text.Replace("{liteloader}", _0024STATIC_0024ArgumentReplace_002403EE151280F92EE2_0024Replacer(EnumUtils.HasFlagF<ModLoaders>(ModMinecraft.McInstanceSelected.Version.ModLoaders, (ModLoaders)2) ? "true" : ""));
+			Text = Text.Replace("{version_path}", replacer(ModMinecraft.McInstanceSelected.PathVersion));
+			Text = Text.Replace("{verpath}", replacer(ModMinecraft.McInstanceSelected.PathVersion));
+			Text = StringExtensions.Replace(Text, "{version_indie}", (Func<string>)(() => replacer(ModMinecraft.McInstanceSelected.PathIndie)));
+			Text = StringExtensions.Replace(Text, "{verindie}", (Func<string>)(() => replacer(ModMinecraft.McInstanceSelected.PathIndie)));
+			Text = Text.Replace("{name}", replacer(ModMinecraft.McInstanceSelected.Name));
+			Text = ((!new string[3] { "unknown", "old", "pending" }.Contains(StringExtensions.Lower(ModMinecraft.McInstanceSelected.Version.VanillaName))) ? Text.Replace("{version}", replacer(ModMinecraft.McInstanceSelected.Version.VanillaName)) : Text.Replace("{version}", replacer(ModMinecraft.McInstanceSelected.Name)));
+			Text = Text.Replace("{forge}", replacer(EnumUtils.HasFlagF<ModLoaders>(ModMinecraft.McInstanceSelected.Version.ModLoaders, (ModLoaders)1) ? ModMinecraft.McInstanceSelected.Version.ModLoaderVersions[(ModLoaders)1] : ""));
+			Text = Text.Replace("{fabric}", replacer(EnumUtils.HasFlagF<ModLoaders>(ModMinecraft.McInstanceSelected.Version.ModLoaders, (ModLoaders)4) ? ModMinecraft.McInstanceSelected.Version.ModLoaderVersions[(ModLoaders)4] : ""));
+			Text = Text.Replace("{neoforge}", replacer(EnumUtils.HasFlagF<ModLoaders>(ModMinecraft.McInstanceSelected.Version.ModLoaders, (ModLoaders)16) ? ModMinecraft.McInstanceSelected.Version.ModLoaderVersions[(ModLoaders)16] : ""));
+			Text = Text.Replace("{liteloader}", replacer(EnumUtils.HasFlagF<ModLoaders>(ModMinecraft.McInstanceSelected.Version.ModLoaders, (ModLoaders)2) ? "true" : ""));
 		}
 		else
 		{
-			Text = Text.Replace("{version_path}", _0024STATIC_0024ArgumentReplace_002403EE151280F92EE2_0024Replacer(null));
-			Text = Text.Replace("{verpath}", _0024STATIC_0024ArgumentReplace_002403EE151280F92EE2_0024Replacer(null));
-			Text = Text.Replace("{version_indie}", _0024STATIC_0024ArgumentReplace_002403EE151280F92EE2_0024Replacer(null));
-			Text = Text.Replace("{verindie}", _0024STATIC_0024ArgumentReplace_002403EE151280F92EE2_0024Replacer(null));
-			Text = Text.Replace("{name}", _0024STATIC_0024ArgumentReplace_002403EE151280F92EE2_0024Replacer(null));
-			Text = Text.Replace("{version}", _0024STATIC_0024ArgumentReplace_002403EE151280F92EE2_0024Replacer(null));
-			Text = Text.Replace("{forge}", _0024STATIC_0024ArgumentReplace_002403EE151280F92EE2_0024Replacer(null));
-			Text = Text.Replace("{fabric}", _0024STATIC_0024ArgumentReplace_002403EE151280F92EE2_0024Replacer(null));
-			Text = Text.Replace("{neoforge}", _0024STATIC_0024ArgumentReplace_002403EE151280F92EE2_0024Replacer(null));
-			Text = Text.Replace("{liteloader}", _0024STATIC_0024ArgumentReplace_002403EE151280F92EE2_0024Replacer(null));
+			Text = Text.Replace("{version_path}", replacer(null));
+			Text = Text.Replace("{verpath}", replacer(null));
+			Text = Text.Replace("{version_indie}", replacer(null));
+			Text = Text.Replace("{verindie}", replacer(null));
+			Text = Text.Replace("{name}", replacer(null));
+			Text = Text.Replace("{version}", replacer(null));
+			Text = Text.Replace("{forge}", replacer(null));
+			Text = Text.Replace("{fabric}", replacer(null));
+			Text = Text.Replace("{neoforge}", replacer(null));
+			Text = Text.Replace("{liteloader}", replacer(null));
 		}
 		if (ModLaunch.McLoginLoader.State == ModBase.LoadState.Finished)
 		{
-			Text = Text.Replace("{user}", _0024STATIC_0024ArgumentReplace_002403EE151280F92EE2_0024Replacer(ModLaunch.McLoginLoader.Output.Name));
+			Text = Text.Replace("{user}", replacer(ModLaunch.McLoginLoader.Output.Name));
 			string text = Text;
-			Func<string, string> func = _0024STATIC_0024ArgumentReplace_002403EE151280F92EE2_0024Replacer;
+			Func<string, string> func = replacer;
 			string uuid = ModLaunch.McLoginLoader.Output.Uuid;
 			Text = text.Replace("{uuid}", func((uuid != null) ? StringExtensions.Lower(uuid) : null));
 			switch (ModLaunch.McLoginLoader.Input.Type)
 			{
 			case ModLaunch.McLoginType.Legacy:
-				Text = Text.Replace("{login}", _0024STATIC_0024ArgumentReplace_002403EE151280F92EE2_0024Replacer("离线"));
+				Text = Text.Replace("{login}", replacer("离线"));
 				break;
 			case ModLaunch.McLoginType.Ms:
-				Text = Text.Replace("{login}", _0024STATIC_0024ArgumentReplace_002403EE151280F92EE2_0024Replacer("正版"));
+				Text = Text.Replace("{login}", replacer("正版"));
 				break;
 			case ModLaunch.McLoginType.Nide:
-				Text = Text.Replace("{login}", _0024STATIC_0024ArgumentReplace_002403EE151280F92EE2_0024Replacer("统一通行证"));
+				Text = Text.Replace("{login}", replacer("统一通行证"));
 				break;
 			case ModLaunch.McLoginType.Auth:
-				Text = Text.Replace("{login}", _0024STATIC_0024ArgumentReplace_002403EE151280F92EE2_0024Replacer("Authlib-Injector"));
+				Text = Text.Replace("{login}", replacer("Authlib-Injector"));
 				break;
 			}
 		}
 		else
 		{
-			Text = Text.Replace("{user}", _0024STATIC_0024ArgumentReplace_002403EE151280F92EE2_0024Replacer(null));
-			Text = Text.Replace("{uuid}", _0024STATIC_0024ArgumentReplace_002403EE151280F92EE2_0024Replacer(null));
-			Text = Text.Replace("{login}", _0024STATIC_0024ArgumentReplace_002403EE151280F92EE2_0024Replacer(null));
+			Text = Text.Replace("{user}", replacer(null));
+			Text = Text.Replace("{uuid}", replacer(null));
+			Text = Text.Replace("{login}", replacer(null));
 		}
-		Text = StringExtensions.RegexReplace(Text, "\\{hint\\}", (MatchEvaluator)([SpecialName] (Match a0) => ((VB_0024AnonymousDelegate_0<string>)([SpecialName] () => _0024STATIC_0024ArgumentReplace_002403EE151280F92EE2_0024Replacer(PageOtherTest.GetRandomHint())))()), RegexOptions.None);
-		Text = StringExtensions.RegexReplace(Text, "\\{cave\\}", (MatchEvaluator)([SpecialName] (Match a0) => ((VB_0024AnonymousDelegate_0<string>)([SpecialName] () => _0024STATIC_0024ArgumentReplace_002403EE151280F92EE2_0024Replacer(PageOtherTest.GetRandomCave())))()), RegexOptions.None);
-		Text = StringExtensions.RegexReplace(Text, "\\{setup:([a-zA-Z0-9]+)\\}", (MatchEvaluator)([SpecialName] (Match m) => _0024STATIC_0024ArgumentReplace_002403EE151280F92EE2_0024Replacer(Conversions.ToString(Settings.GetSafe(m.Groups[1].Value, ModMinecraft.McInstanceSelected)))), RegexOptions.None);
-		Text = StringExtensions.RegexReplace(Text, "\\{varible:([^:\\}]+)(?::([^\\}]+))?\\}", (MatchEvaluator)([SpecialName] (Match m) => _0024STATIC_0024ArgumentReplace_002403EE151280F92EE2_0024Replacer(Conversions.ToString(RegistryUtils.TryRead(string.Format("HKEY_CURRENT_USER\\Software\\{0}", "PCL"), $"CustomEvent{m.Groups[1].Value}", (object)m.Groups[2].Value)))), RegexOptions.None);
-		Text = StringExtensions.RegexReplace(Text, "\\{variable:([^:\\}]+)(?::([^\\}]+))?\\}", (MatchEvaluator)([SpecialName] (Match m) => _0024STATIC_0024ArgumentReplace_002403EE151280F92EE2_0024Replacer(Conversions.ToString(RegistryUtils.TryRead(string.Format("HKEY_CURRENT_USER\\Software\\{0}", "PCL"), $"CustomEvent{m.Groups[1].Value}", (object)m.Groups[2].Value)))), RegexOptions.None);
+		Text = StringExtensions.RegexReplace(Text, "\\{hint\\}", (MatchEvaluator)([SpecialName] (Match a0) => ((VB_0024AnonymousDelegate_0<string>)([SpecialName] () => replacer(PageOtherTest.GetRandomHint())))()), RegexOptions.None);
+		Text = StringExtensions.RegexReplace(Text, "\\{cave\\}", (MatchEvaluator)([SpecialName] (Match a0) => ((VB_0024AnonymousDelegate_0<string>)([SpecialName] () => replacer(PageOtherTest.GetRandomCave())))()), RegexOptions.None);
+		Text = StringExtensions.RegexReplace(Text, "\\{setup:([a-zA-Z0-9]+)\\}", (MatchEvaluator)([SpecialName] (Match m) => replacer(Conversions.ToString(Settings.GetSafe(m.Groups[1].Value, ModMinecraft.McInstanceSelected)))), RegexOptions.None);
+		Text = StringExtensions.RegexReplace(Text, "\\{varible:([^:\\}]+)(?::([^\\}]+))?\\}", (MatchEvaluator)([SpecialName] (Match m) => replacer(Conversions.ToString(RegistryUtils.TryRead(string.Format("HKEY_CURRENT_USER\\Software\\{0}", "PCL"), $"CustomEvent{m.Groups[1].Value}", (object)m.Groups[2].Value)))), RegexOptions.None);
+		Text = StringExtensions.RegexReplace(Text, "\\{variable:([^:\\}]+)(?::([^\\}]+))?\\}", (MatchEvaluator)([SpecialName] (Match m) => replacer(Conversions.ToString(RegistryUtils.TryRead(string.Format("HKEY_CURRENT_USER\\Software\\{0}", "PCL"), $"CustomEvent{m.Groups[1].Value}", (object)m.Groups[2].Value)))), RegexOptions.None);
 		return Text;
 	}
 

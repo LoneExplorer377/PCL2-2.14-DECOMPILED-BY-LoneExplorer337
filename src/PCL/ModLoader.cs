@@ -281,6 +281,11 @@ public sealed class ModLoader
 				c.ThrowIfCancellationRequested();
 				Thread.Sleep(10);
 			}
+			if (State == ModBase.LoadState.Finished)
+			{
+				p?.Finish();
+				return;
+			}
 			if (State != ModBase.LoadState.Finished)
 			{
 				if (State == ModBase.LoadState.Canceled)
@@ -386,6 +391,11 @@ public sealed class ModLoader
 			try
 			{
 				Input = StartGetInput(Input);
+			}
+			catch (Exception ex) when (ExceptionExtensions.IsCanceled(ex))
+			{
+				Logger.Trace(ex, $"获取加载输入时取消（{Name}）");
+				return false;
 			}
 			catch (Exception ex)
 			{

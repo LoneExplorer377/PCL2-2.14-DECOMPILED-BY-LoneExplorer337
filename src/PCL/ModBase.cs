@@ -569,17 +569,17 @@ public static class ModBase
 		}
 	}
 
-	public const string VersionBaseName = "2.14.0.0";
+	public const string VersionBaseName = "2.99.1.1";
 
 	public const string CommitHash = "";
 
-	public const int VersionCode = 412;
+	public const int VersionCode = 419;
 
 	public const string VersionDisplay = VersionBaseName;
 
 	public const string BuildTypeDisplay = "正式版";
 
-	public const BuildTypes BuildType = BuildTypes.Snapshot;
+	public const BuildTypes BuildType = BuildTypes.Release;
 
 	public static IntPtr Handle;
 

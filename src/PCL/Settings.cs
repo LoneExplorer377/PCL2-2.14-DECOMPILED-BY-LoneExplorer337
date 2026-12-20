@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.IO;
@@ -16,6 +16,13 @@ namespace PCL;
 
 public class Settings
 {
+	public static string[] UnsafeSettings = new string[]
+	{
+		"LaunchAdvanceRun", "LaunchAdvanceJvm", "LaunchAdvanceGame", "UiCustomNet", "HintCustomCommand", "LaunchArgumentJavaAll", "LaunchArgumentJavaSelect",
+		"SystemSystemCache", "LaunchFolderSelect", "LaunchFolders", "ToolDownloadCert", "CacheAuthServerServer",
+		"VersionAdvanceRun", "VersionAdvanceJvm", "VersionAdvanceGame", "VersionArgumentJavaSelect", "VersionServerNide", "VersionServerAuthServer"
+	};
+
 	public enum Sources
 	{
 		Normal,
@@ -259,7 +266,7 @@ public class Settings
 		new Setting("ToolDownloadVersion", 1, Sources.Registry),
 		new Setting("ToolDownloadTranslate", 0, Sources.Registry),
 		new Setting("ToolDownloadTranslateV2", 1, Sources.Registry),
-		new Setting("ToolDownloadCert", false, Sources.Registry, Encrypted: false, [SpecialName] (object a0) =>
+		new Setting("ToolDownloadCert", true, Sources.Registry, Encrypted: false, [SpecialName] (object a0) =>
 		{
 			ModNet.ShouldValidateSslCertificateOnLogin(Conversions.ToBoolean(a0));
 		}),
@@ -458,6 +465,7 @@ public class Settings
 		{
 			throw new InvalidOperationException("禁止写入加密设置项：" + Key);
 		}
+		if (Array.IndexOf(UnsafeSettings, Key) >= 0 && !CustomEvent.SafetyConfirm("即将修改设置：" + Key + " → " + RuntimeHelpers.GetObjectValue(Value))) return;
 		Set(Key, RuntimeHelpers.GetObjectValue(Value), Instance);
 	}
 

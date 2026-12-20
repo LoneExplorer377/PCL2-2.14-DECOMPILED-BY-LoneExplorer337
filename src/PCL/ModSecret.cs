@@ -210,16 +210,16 @@ internal sealed class ModSecret
 			}
 			else if (SimulateBrowserHeaders)
 			{
-				Req.Headers.Add("User-Agent", string.Format("PCL2/{0}.{1} Mozilla/5.0 AppleWebKit/537.36 Chrome/63.0.3239.132 Safari/537.36", "2.14.0.0", 0));
+				Req.Headers.Add("User-Agent", string.Format("PCL2/{0}.{1} Mozilla/5.0 AppleWebKit/537.36 Chrome/63.0.3239.132 Safari/537.36", ModBase.VersionBaseName, (int)ModBase.BuildType));
 			}
 			else
 			{
-				Req.Headers.Add("User-Agent", string.Format("PCL2/{0}.{1}", "2.14.0.0", 0));
+				Req.Headers.Add("User-Agent", string.Format("PCL2/{0}.{1}", ModBase.VersionBaseName, (int)ModBase.BuildType));
 			}
 		}
 		if (!SimulateBrowserHeaders)
 		{
-			Req.Headers.Referrer = new Uri($"http://{412}.pcl2.server/");
+			Req.Headers.Referrer = new Uri($"http://{ModBase.VersionCode}.pcl2.server/");
 		}
 		if (Url.Contains("api.curseforge.com") || Url.Contains("forgecdn.net"))
 		{

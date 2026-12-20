@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
@@ -1038,6 +1038,15 @@ public sealed class ModMinecraft
 		public bool IsVaild;
 	}
 
+	// Mojang 发布的 FreeType 修复文件，用于缓解 Minecraft2Shell（CVE-2026-10701）。
+	private static readonly Dictionary<string, McLibEntry> McFreeTypePatches = new Dictionary<string, McLibEntry>
+	{
+		{"org.lwjgl:lwjgl-freetype:3.4.1", new McLibEntry { OriginalName = "org.lwjgl:lwjgl-freetype:3.4.1-mojang-2.15.0.3", Size = 465189L, SHA1 = "adc701da456af7e4efd08385e55428ce986739e8" }},
+		{"org.lwjgl:lwjgl-freetype:3.4.1:natives-windows", new McLibEntry { OriginalName = "org.lwjgl:lwjgl-freetype:3.4.1-mojang-2.15.0.3:natives-windows", Size = 1190827L, SHA1 = "c9d78fd1df6e7ff7eff4db0126786755a6a19cd9" }},
+		{"org.lwjgl:lwjgl-freetype:3.4.3", new McLibEntry { OriginalName = "org.lwjgl:lwjgl-freetype:3.4.3-mojang-2.15.0", Size = 469281L, SHA1 = "134bc57b83e78a7f954a0f078093e319739d42ea" }},
+		{"org.lwjgl:lwjgl-freetype:3.4.3:natives-windows", new McLibEntry { OriginalName = "org.lwjgl:lwjgl-freetype:3.4.3-mojang-2.15.0:natives-windows", Size = 1190826L, SHA1 = "f85d0f5acaa594f9e93d657f8feff85d6a427b6a" }}
+	};
+
 	public class McLibEntry
 	{
 		public string LocalPath;
@@ -1812,9 +1821,17 @@ public sealed class ModMinecraft
 		DirectoryInfo[] directories = DirectoryUtils.GetInfo(Folder + "versions").GetDirectories();
 		foreach (DirectoryInfo directoryInfo in directories)
 		{
-			if (!directoryInfo.Exists || !directoryInfo.EnumerateFiles().Any())
+			try
 			{
-				Logger.Info($"跳过空文件夹：{directoryInfo.FullName}", (LogBehavior)0, "E:\\Projects\\PCL\\本体代码\\Plain Craft Launcher 2\\Modules\\Minecraft\\ModMinecraft.vb");
+				if (!directoryInfo.Exists || !directoryInfo.EnumerateFiles().Any())
+				{
+					Logger.Info($"跳过空文件夹：{directoryInfo.FullName}", (LogBehavior)0, "E:\\Projects\\PCL\\本体代码\\Plain Craft Launcher 2\\Modules\\Minecraft\\ModMinecraft.vb");
+					continue;
+				}
+			}
+			catch (DirectoryNotFoundException)
+			{
+				Logger.Info($"跳过已被删除的文件夹：{directoryInfo.FullName}");
 				continue;
 			}
 			if ((Operators.CompareString(directoryInfo.Name, "cache", TextCompare: false) == 0 || Operators.CompareString(directoryInfo.Name, "BLClient", TextCompare: false) == 0 || Operators.CompareString(directoryInfo.Name, "PCL", TextCompare: false) == 0) && !FileUtils.Exists(directoryInfo.FullName + "\\" + directoryInfo.Name + ".json"))
@@ -2508,6 +2525,18 @@ public sealed class ModMinecraft
 					dictionary.Add(text3, list[num2]);
 				}
 			}
+			foreach (McLibEntry entry in dictionary.Values)
+			{
+				if (entry.IsNatives || entry.OriginalName == null || !McFreeTypePatches.TryGetValue(entry.OriginalName, out McLibEntry patch))
+				{
+					continue;
+				}
+				entry.OriginalName = patch.OriginalName;
+				entry.LocalPath = McLibGet(patch.OriginalName, CustomMcFolder: CustomMcFolder);
+				entry.Url = "https://libraries.minecraft.net/" + McLibGet(patch.OriginalName, WithHead: false, CustomMcFolder: CustomMcFolder).Replace("\\", "/");
+				entry.Size = patch.Size;
+				entry.SHA1 = patch.SHA1;
+			}
 			return dictionary.Values.ToList();
 		}
 	}
@@ -2601,8 +2630,13 @@ public sealed class ModMinecraft
 		if (Conversions.ToBoolean(ShouldIgnoreFileCheck(Instance)))
 		{
 			Logger.Warn("设置要求尽量忽略文件检查，这可能会保留有误的文件", (LogBehavior)1, "E:\\Projects\\PCL\\本体代码\\Plain Craft Launcher 2\\Modules\\Minecraft\\ModMinecraft.vb");
+			HashSet<string> freeTypePatchPaths = new HashSet<string>(McFreeTypePatches.Values.Select(patch => McLibGet(patch.OriginalName)), StringComparer.OrdinalIgnoreCase);
 			list = list.Where([SpecialName] (ModNet.NetFile f) =>
 			{
+				if (freeTypePatchPaths.Contains(f.LocalPath))
+				{
+					return true;
+				}
 				if (FileUtils.Exists(f.LocalPath))
 				{
 					Logger.Warn($"跳过下载的支持库文件：{f.LocalPath}", (LogBehavior)1, "E:\\Projects\\PCL\\本体代码\\Plain Craft Launcher 2\\Modules\\Minecraft\\ModMinecraft.vb");

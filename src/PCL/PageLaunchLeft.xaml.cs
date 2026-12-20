@@ -664,6 +664,7 @@ public partial class PageLaunchLeft : MyPageLeft, IComponentConnector
 					IsLoadFinished = true;
 					RefreshButtonsUI();
 					RefreshPage(KeepInput: false, Anim: false);
+					ModMain.FrmLaunchRight.RefreshReplaceArguments();
 					if (Operators.CompareString(ModLaunch.McLoginAble(), "", TextCompare: false) == 0)
 					{
 						ModLaunch.McLoginLoader.Start();

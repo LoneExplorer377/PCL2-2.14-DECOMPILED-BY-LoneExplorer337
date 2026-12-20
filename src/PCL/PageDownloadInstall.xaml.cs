@@ -2986,11 +2986,11 @@ public partial class PageDownloadInstall : MyPageRight, IComponentConnector
 				{
 					text = StringExtensions.Lower(text);
 					string text2 = StringExtensions.Lower(MinecraftVersion.Replace("∞", "infinite").Replace("Combat Test 7c", "1.16_combat-3"));
-					if (StringExtensions.StartsWithF(text, "[" + text2 + "]", false))
+					if ((FabricApi.GameVersions != null && FabricApi.GameVersions.Contains(text2)) || StringExtensions.StartsWithF(text, "[" + text2 + "]", false))
 					{
 						result = true;
 					}
-					else if (!text.Contains("/") || !text.Contains("]"))
+					else if (!text.Contains("]"))
 					{
 						result = false;
 					}
@@ -3002,13 +3002,20 @@ public partial class PageDownloadInstall : MyPageRight, IComponentConnector
 						{
 							if (num < array.Length)
 							{
-								if (Operators.CompareString(array[num], text2, TextCompare: false) == 0)
+								string versionRangePart = array[num];
+								string versionRangePattern = "^" + System.Text.RegularExpressions.Regex.Escape(versionRangePart).Replace("\\.x", "(\\.[0-9]+)?") + "$";
+								if (StringExtensions.RegexCheck(text2, versionRangePattern, RegexOptions.None))
 								{
 									result = true;
 									break;
 								}
-								num++;
-								continue;
+							num++;
+							continue;
+							}
+							if (!text.Contains("/"))
+							{
+								result = false;
+								break;
 							}
 							List<string> list = StringExtensions.RegexSearch(StringExtensions.BeforeFirst(text, "]", false), "[a-z/]+|[0-9/]+", RegexOptions.None).ToList();
 							List<string> list2 = StringExtensions.RegexSearch(StringExtensions.BeforeFirst(text2, "]", false), "[a-z/]+|[0-9/]+", RegexOptions.None).ToList();
